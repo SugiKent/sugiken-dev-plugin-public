@@ -108,6 +108,7 @@ docs を読む・更新する判断では、先に [[01-docs-management]] の分
   - その気付きが変える判断を本来持っているスキルを選ぶ。例えば、認可の順や情報の漏れは `architect:35-architect-security` が持つ。並行の書き込みや索引の整合は `architect:35-architect-db-design` が持つ。レビューの進め方は `architect:35-architect-interrogate` が持つ。1 つの気付きが複数の判断を含むなら、判断ごとに分ける。
   - 選んだスキルの本文を読み、既に書いてあるかを確かめる（統合の基準の「既に書いてあるか」）。
   - プレビューには、気付きごとに「選んだスキル」「その判断を持つ理由」「退けた候補」を書く。
+- スキル本文にユーザー指示で一時停止中と書かれた手順は、スキルにもプロジェクトの CLAUDE.md・ルールにも書き足さない。2026-11-30 時点の該当は `basic:20-commit-meaningful-diffs` の共有 index の専用手順（専用 index・commit-tree・index が空かの確認・共有 index の同期）。
 
 #### B. ルール更新 (`.claude/rules/`)
 

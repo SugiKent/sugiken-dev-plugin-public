@@ -24,7 +24,7 @@ OpenSpec の change の tasks を実装する。
 | 手順 10 の横断レビュー | `architect:35-architect-interrogate`（探す役の `architect:architect-interrogate-reviewer` と Codex プラグイン、確かめる役の `architect:architect-interrogate-verifier`）。UI を含む change では `design:stop-describing-ui` を依頼文の追加の観点に入れる |
 | 手順 11 のコメント掃除 | `openspec:comment-sicko` エージェント。design を変える形の変更は `openspec:openspec-propose` へ戻す |
 | 手順 12 の振り返り | `basic:01-retro` |
-| コミット | `basic:20-commit-meaningful-diffs`（作業ツリーを他のセッションと共有しているときは、その「共有 checkout での所有範囲」） |
+| コミット | `basic:20-commit-meaningful-diffs`（作業ツリーを他のセッションと共有しているときは、その「同じチェックアウトを他のセッションと使うとき」） |
 | 完了報告・一時停止の報告 | `references/report-writing.md` |
 | 無人実行・長い作業 | `references/decision-trail.md` |
 
