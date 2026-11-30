@@ -12,7 +12,7 @@ metadata:
 
 成果物の種類・順序・完了条件はスキーマから取得する。`proposal.md`、`design.md`、`tasks.md` を固定で仮定しない。
 
-propose は提案を検証・コミットして終了する。apply へ進むかを利用者に聞いたり、選択肢を提示したりしない。次の段階はオーケストレーターが別のタブで起動する。
+propose は提案を検証し、`basic:20-commit-meaningful-diffs` に従ってコミットして終了する。apply へ進むかを利用者に聞いたり、選択肢を提示したりしない。次の段階はオーケストレーターが別のタブで起動する。
 
 **進め方:** 下の手順 1〜5 の太字の行と、後述の「設計の形を決める」「徹底的な疑問点の解消について」「レビュー」の見出しを、そのままタスクリストに写す。やらない手順も消さず、`skip: <理由>` を添えて残す。手順を飛ばしたことが後から見えるようにするため。各手順は、次の skill と参照を必要な場面で読む。apply から戻ってきたときは、手順 1〜5 の代わりに後述の「apply から戻ったとき」を写す。
 
@@ -25,6 +25,7 @@ propose は提案を検証・コミットして終了する。apply へ進むか
 | UI を作る・直す change の UX の論点 | `design:design`（後述「UI・UX の扱い」） |
 | 要約 | `openspec:openspec-apply-change` の `references/report-writing.md` |
 | 無人実行・長い作業での判断の記録 | `openspec:openspec-apply-change` の `references/decision-trail.md` |
+| コミット | `basic:20-commit-meaningful-diffs`（作業ツリーを他のセッションと共有しているときは、その「共有 checkout での所有範囲」） |
 
 apply は判断しない（UI の表現は後述「UI・UX の扱い」に従い apply が決める）。仕様・設計の判断、数値の根拠になる実測、AI の仮置きの確定は、後述の「apply に判断を残さない」に従い、すべてこの propose の中で済ませる。
 

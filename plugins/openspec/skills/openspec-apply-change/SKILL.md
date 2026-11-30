@@ -24,6 +24,7 @@ OpenSpec の change の tasks を実装する。
 | 手順 10 の横断レビュー | `architect:35-architect-interrogate`（探す役の `architect:architect-interrogate-reviewer` と Codex プラグイン、確かめる役の `architect:architect-interrogate-verifier`）。UI を含む change では `design:stop-describing-ui` を依頼文の追加の観点に入れる |
 | 手順 11 のコメント掃除 | `openspec:comment-sicko` エージェント。design を変える形の変更は `openspec:openspec-propose` へ戻す |
 | 手順 12 の振り返り | `basic:01-retro` |
+| コミット | `basic:20-commit-meaningful-diffs`（作業ツリーを他のセッションと共有しているときは、その「共有 checkout での所有範囲」） |
 | 完了報告・一時停止の報告 | `references/report-writing.md` |
 | 無人実行・長い作業 | `references/decision-trail.md` |
 
@@ -144,7 +145,7 @@ OpenSpec の change の tasks を実装する。
    次を表示する:
    * このセッションで完了した tasks
    * 全体の進捗: 「N/M tasks complete」
-   * 全 task 完了、または残りが本番へ出す task だけなら: 手順 9（実物で確かめる）、手順 10（多モデルの横断レビュー）、手順 11（コメント掃除）、手順 12（振り返り）を済ませ、その結果を添え、この change の自分の成果をコミットして終了する。archive へ進むかを利用者に聞いたり、選択肢を提示したりしない。次の archive はオーケストレーターが別のタブで起動する。手順 9 が NOT VERIFIED / INCONCLUSIVE（下記の対象外を除く）か、手順 10 で `openspec:openspec-propose` へ戻した Act on が残るなら、未完了・未確認の内容を「一時停止時の出力」で報告して終える。マージを止める問題が残ったまま archive されるのを防ぐため
+   * 全 task 完了、または残りが本番へ出す task だけなら: 手順 9（実物で確かめる）、手順 10（多モデルの横断レビュー）、手順 11（コメント掃除）、手順 12（振り返り）を済ませ、その結果を添え、この change の自分の成果を `basic:20-commit-meaningful-diffs` に従ってコミットして終了する。archive へ進むかを利用者に聞いたり、選択肢を提示したりしない。次の archive はオーケストレーターが別のタブで起動する。手順 9 が NOT VERIFIED / INCONCLUSIVE（下記の対象外を除く）か、手順 10 で `openspec:openspec-propose` へ戻した Act on が残るなら、未完了・未確認の内容を「一時停止時の出力」で報告して終える。マージを止める問題が残ったまま archive されるのを防ぐため
    * 一時停止なら: 理由を説明して指示を待つ
 
 **実装中の出力**
