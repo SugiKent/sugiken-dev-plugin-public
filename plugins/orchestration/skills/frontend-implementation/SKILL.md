@@ -2,6 +2,7 @@
 name: frontend-implementation
 description: "1 つの openspec change のフロントエンド（UI / 画面 / クライアント状態）スライスを、デザイン仕様に忠実かつ空・ローディング・エラー状態まで網羅して実装するスキル。apply-frontend サブエージェント（model: sonnet）が参照する実装手法の本体。画面・コンポーネント・フォーム・クライアント状態・API 呼び出し（クライアント側）の実装時に使用。「フロント実装」「画面実装」「UI 実装」「frontend slice」等のときに使用。"
 allowed-tools: Read, Grep, Glob, Write, Edit, Bash
+model: sonnet
 ---
 
 # フロントエンド実装スキル
