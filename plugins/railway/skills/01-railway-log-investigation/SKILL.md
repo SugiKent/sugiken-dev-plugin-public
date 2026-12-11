@@ -1,6 +1,6 @@
 ---
 name: 01-railway-log-investigation
-description: 個人開発プロジェクトで Railway 上に稼働している service (HTTP server / worker など) のログから HTTP 5xx や例外などのエラーを発見・調査し、`railway_logs_analysis/{timestamp}/report.md` に構造化レポートとしてまとめる Skill。「Railway のログを確認」「server のエラーを調べて」「500系を探して」「過去のデプロイを遡ってエラー調査」「Railway logs analysis」「最初に出たエラーを見つけて」などの発話・タスク要求時に使用。Railway CLI v4 のログ取得は単一デプロイメント内に閉じている制約を踏まえ、デプロイメントを過去に遡る形で実質的な日付 range を拡張する。
+description: Railway 上の対象サービスのログからエラーを調べる。ログ調査を依頼され、依頼文で対象のデプロイ先に Railway が指定されているか、対象サービスの設定で Railway へのデプロイが確認できる場合に使う。
 ---
 
 # Railway Log Investigation Skill

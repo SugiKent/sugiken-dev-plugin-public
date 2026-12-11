@@ -1,6 +1,6 @@
 ---
 name: 01-railway-setup
-description: "個人開発プロジェクトを Railway にデプロイ・運用する際に繰り返し詰まる落とし穴をまとめたスキル。「Railway」「自動 deploy」「GitHub と接続」「railway.json」「railpack.json」「Railway service」「monorepo deploy」「Railway region」等の発話・タスク要求時に使用。Railway CLI で出来ない操作（既存 service の GitHub 接続、railwayConfigFile の付与、region 変更など）の GraphQL API 手順、GitHub App 許可、railway.json / railpack.json の配置と紐付けルール、Railpack ゼロコンフィグの限界（Prisma generate を必ず明記）、region drift の検出、monorepo の watchPatterns Tips を提供する。"
+description: Railway への導入・デプロイ・設定変更に使う。依頼で Railway が導入先として指定されているか、対象サービスの設定で Railway が現在のデプロイ先と確認でき、その運用変更を依頼された場合に使う。
 ---
 
 # Railway 運用スキル
