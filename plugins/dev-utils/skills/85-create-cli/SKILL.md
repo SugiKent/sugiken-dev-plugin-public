@@ -78,7 +78,7 @@ DevScripts/
 }
 ```
 
-- `@prisma/client` のバージョンはプロジェクトの prisma 版に合わせる
+- `@prisma/client` のバージョンはプロジェクトの Prisma のバージョンに合わせる
 - `tsx` は **root の devDeps に置く**（workspace から借りない）
 
 ## エントリ雛形 — `DevScripts/cli.ts`
