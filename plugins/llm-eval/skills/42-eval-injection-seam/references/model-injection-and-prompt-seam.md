@@ -98,8 +98,7 @@ PROMPTS_OVERRIDE_FILE=/abs/x.json <eval コマンド> --target <t> --cases id1,i
 
 ## 落とし穴
 
-- **worktree で並行開発する場合**: worktree は HEAD 起点なので main tree の未コミット変更を
+- **worktree を使う場合**: worktree は HEAD 起点なので main tree の未コミット変更を
   含まない。同じファイルを両方で触ると手動 3-way マージが要る。契約（JSON 形式・フラグ）を
   先に固定して受け渡すと独立開発できる。
-- eval が共有状態（state）（DB seed）を使うなら **eval 実行は常に直列**。並行 SubAgent を使うときは
-  「eval を実走できるのは 1 体だけ」を prompt に明記する。
+- eval が DB seed を共有するなら、その資源の排他を取得してから実行する。

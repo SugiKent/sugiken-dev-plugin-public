@@ -11,9 +11,9 @@ disable-model-invocation: true
 
 # 進め方
 
-change 間の認識齟齬を避けるため、作成は直列で行う。各 change の作成は SubAgent に `openspec:openspec-propose` を使わせ、対象タスク、MVP資料、依存する先行 change を渡す。保存先、選択されたスキーマの必要成果物、検証、承認の扱いは propose の契約に従い、ここで別の生成手順を作らない。
+各 change は `openspec:openspec-propose` に従って作成し、対象タスク、MVP 資料、依存する先行 change を明示する。保存先、選択されたスキーマの必要成果物、検証、承認の扱いは propose の契約に従い、ここで別の生成手順を作らない。
 
-各 change が書き上がるたびに別の SubAgent へレビューを非同期で依頼し、指摘を解消する。先行 change を修正した場合は、それを参照する後続 change との整合も確認する。
+各 change が書き上がるたびに別の SubAgent へレビューを依頼し、指摘を解消する。先行 change を修正した場合は、それを参照する後続 change との整合も確認する。
 
 ## レビュー観点
 

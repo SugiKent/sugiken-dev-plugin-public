@@ -210,7 +210,7 @@ The pstack-derived material is in:
   `plugins/basic/skills/grill-me/SKILL.md` (from
   `pstack/skills/poteto-mode/SKILL.md`, `pstack/skills/in-your-own-words/SKILL.md`,
   and `pstack/skills/sharpen/SKILL.md`)
-- `plugins/basic/skills/01-retro/references/` and the "三つのレンズで並行に読む",
+- `plugins/basic/skills/01-retro/references/` and the "三つの観点で振り返る",
   "統合の基準", and "強制の階段" sections of `plugins/basic/skills/01-retro/SKILL.md`
   (from `pstack/skills/reflect/` and `pstack/skills/correct/SKILL.md`)
 - The "安全の要になる事実" and "確かさの段階" parts of

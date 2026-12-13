@@ -19,7 +19,7 @@ context: fork
 
 ## ケースファイルの解決順序（厳守）
 
-集約台帳（`docs/quality/e2e/all-changes-cases.md`）でオーケストレーションされている場合、個別ケースには並行セッションが propose 中の無関係な change のファイルが存在しうる。最新タイムスタンプに機械的に飛びつくと、指定と異なる change を実装し、他セッションの資産を書き換える事故になる。
+集約台帳（`docs/quality/e2e/all-changes-cases.md`）でオーケストレーションされている場合、個別ケースには他のセッションが propose 中の無関係な change のファイルが存在しうる。最新タイムスタンプに機械的に飛びつくと、指定と異なる change を実装し、他セッションの資産を書き換える事故になる。
 
 1. 呼び出し元がケースファイルのパス（または節・ケース ID 範囲）を明示した場合、それだけを正とする。個別ケースの探索は行わない。
 2. 指定が無い場合に限り、対象 change に対応し、かつレビュー済みの `docs/quality/e2e/cases/{timestamp}-cases.md` のうち最新のものを拾う。候補が絞れなければ実装せず報告する。
@@ -34,7 +34,7 @@ context: fork
 
 ## Step 1: 共通基盤を先に作る
 
-ケース実装より前に土台を用意する（後で並列実装しても衝突しないように）：
+ケース実装より前に土台を用意する：
 
 * Web: Page Object（`e2e/pages/`）+ `fixtures.ts` + `e2e/tests/auth.setup.ts`（storageState。testDir の内側に置く）。
 * モバイル: `subflows/`（`login.yaml` / `reset_state.yaml`）。
@@ -52,11 +52,10 @@ cases.md の 1 行 = 1 テストファイル：
 * 認証は storageState（Web）/ login subflow（モバイル）で使い回す。UI ログインを毎回叩かない。
 * assertion は auto-retry 形式（Web: `await expect(locator).toX()`）。`waitForTimeout` は禁止。
 * 1 ケース = 1 ファイル。大きなフローも 1 ストーリー単位に閉じる。
-* 並列化可能なドメインは `Agent`（subagent）で並列実装してよい（共通基盤は先に作ってから）。
 
 ## Step 3: 実行→失敗→修正の recursive ループ（最重要）
 
-その場実行・最終検証とも [40-run-and-report-e2e の「共通の実行管理」](../40-run-and-report-e2e/SKILL.md#共通の実行管理) に従う。この節だけを共通化し、30 では引き続きテストと実装を修正する。並列実装の担当にも同じ実行管理を渡す。
+その場実行・最終検証とも [40-run-and-report-e2e の「共通の実行管理」](../40-run-and-report-e2e/SKILL.md#共通の実行管理) に従う。この節だけを共通化し、30 では引き続きテストと実装を修正する。テストを実行する担当にも同じ実行管理を渡す。
 
 1. ケースを書いたら**即実行**（Web: `npx playwright test e2e/tests/...` / モバイル: `maestro test .maestro/flows/...`）。
 2. 失敗したら **trace / screenshot / view hierarchy を必ず読んでから**原因を切り分ける（推測で直さない）：

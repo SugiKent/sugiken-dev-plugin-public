@@ -258,7 +258,7 @@ KISS と YAGNI は「拡張性」と衝突する。この衝突は本スキル�
 
 **委任**
 
-- **Guard the Context Window**（`guard-the-context-window`）は、コンテキストが埋まってきたとき（大きな出力、長いファイル、繰り返しの読み込み、並行作業の計画）に当てる。大量の読み込みはサブエージェントに回し、本線には要約だけを置く。
+- **Guard the Context Window**（`guard-the-context-window`）は、コンテキストが埋まってきたとき（大きな出力、長いファイル、繰り返しの読み込み）に当てる。大量の読み込みはサブエージェントに回し、本線には要約だけを置く。
 - **Never Block on the Human**（`never-block-on-the-human`）は、可逆な作業で「X してよいか」と聞きたくなったときに当てる。進めて結果を見せ、人間に軌道修正を任せる。
 
 **メタ**

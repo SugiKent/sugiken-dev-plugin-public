@@ -22,8 +22,8 @@ issue に人のコメントがあれば全部読む。`blocked-by: human` で戻
 # 3. 実装する
 
 リポジトリのゲート（型検査・lint・関連テスト）と `.claude/rules/` の該当ルールを緑にする。E2E と
-スクリーンショットは「リポジトリの事情に従う」で決める。規模に応じて `orchestration:apply-backend` /
-`orchestration:apply-frontend` へスライスを委譲してよい。
+スクリーンショットは「リポジトリの事情に従う」で決める。バックエンドは `orchestration:backend-implementation`、フロントエンドは
+`orchestration:frontend-implementation` を参照する。
 
 このセッションで実行できない作業（本番実測・デプロイ後確認）は PR 本文に残作業として書く。
 別 issue にするときは `"#<n>" in:title is:open` で既存の残作業 issue を探し、無いときだけ起票する。

@@ -11,7 +11,7 @@ description: データ分析を開始・進行・完了するときに、目的�
 | 場面 | 使うスキル |
 | --- | --- |
 | 現場の違和感・メモから仮説を立てる | analytics-experience-hypothesis |
-| 大量取得・並列の分析を進める | analytics-job-orchestration |
+| 大量取得・多角的な分析を進める | analytics-job-orchestration |
 | 集計・分類のコードを書く | analytics-reproducibility |
 | 結論を検証する（比較・効果・因果） | analytics-analysis-quality |
 | 成果物を保存・更新する | analytics-artifact-management |
