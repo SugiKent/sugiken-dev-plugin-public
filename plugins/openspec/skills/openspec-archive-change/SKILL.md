@@ -48,6 +48,8 @@ metadata:
 
    archive とそのコミット自体を指す task だけは本文を読んで特定し、`--exclude "行番号:その行の全文"` を指定できる。単語だけで自動除外しない。除外理由と行を記録し、再検査時は本文が変わっていないか読み直す。
 
+   deploy 後か本番でしか確かめられない確認だけが残る task も、同じ `--exclude` で除ける。除く前に、task の行へ「（archive 後に確認: 何を・今できない理由・担当）」と書き（担当が分からなければ「未定」と書いて呼び出し元に知らせる）、要約に一覧で載せる。実装、push・deploy・migration の段階、承認待ちの作業、手元で流せるテストや評価、チェックの付け忘れは除かない。確認ではなく作業が残ったまま main spec が進み、完了に見えるため。
+
    ```bash
    python3 "<この SKILL.md のディレクトリ>/scripts/task-status.py" "<tasks ファイル>"
    ```
@@ -120,7 +122,7 @@ metadata:
 **Archived to:** `<planningHome.changesDir>/archive/YYYY-MM-DD-<name>/`（実際の移動先パス）
 **Specs:** ✓ Synced to main specs (or "No delta specs")
 **Artifacts:** <完了数/総数。未完了なら対象と続行承認を記載>
-**Tasks:** <完了数/総数・除外数。未完了なら件数と続行承認、不在なら「tasks ファイルなし」と記載>
+**Tasks:** <完了数/総数・除外数。除外した task があれば行・理由・archive 後に確認すること・担当を列挙。未完了なら件数と続行承認、不在なら「tasks ファイルなし」と記載>
 
 Archiveへの移動完了。実装・成果物の完了状態は上記の確認結果に従う。
 ```
