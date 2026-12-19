@@ -303,3 +303,21 @@ Upstream source and license:
 - Project: [anthropics/skills](https://github.com/anthropics/skills)
 - License: see the `LICENSE.txt` distributed with the upstream
   `frontend-design` skill for the complete terms.
+
+## yomiyasu
+
+`plugins/basic/skills/yomiyasu/` is an unmodified copy of the `skills/yomiyasu/`
+directory of [nanaism/yomiyasu](https://github.com/nanaism/yomiyasu)
+(version 3.6.0, commit `d0cb703cbca12320bbd800bd7a3ec3fd35a03288`). It is not
+an official yomiyasu distribution, and this repository is not affiliated with
+or endorsed by the yomiyasu author.
+
+Upstream source and license:
+
+- Project: [nanaism/yomiyasu](https://github.com/nanaism/yomiyasu)
+- License: MIT, Copyright (c) 2026 nanaism. The complete terms are in
+  `plugins/basic/skills/yomiyasu/LICENSE`. Unicode data terms are in
+  `plugins/basic/skills/yomiyasu/UNICODE-LICENSE.txt`.
+
+To update, replace the directory with `skills/yomiyasu/` from a newer upstream
+commit and update the version and commit above.

@@ -39,7 +39,7 @@ description による自動呼び出しは従来どおり機能する。
 | `llm-eval` | quality | LLM-as-a-Judge 評価基盤のセットアップ (BINEVAL 手法準拠) |
 | `dev-utils` | utility | ローカル開発・検証を支える汎用ユーティリティ (env vars / port / feature flag / CLI / dev ログイン / コミットからのカスタムリンター生成 / テスト高速化 / エージェント向けテキストの実験による削減) |
 | `dev-tool-bootstrap` | utility | 運用ツールのスキャフォールド (mini-sentry / READ-only admin ダッシュボード) |
-| `basic` | utility | 徹底質問 (grill-me) / 10歳向け図解説明 (eli5) / 表現思考 / retro / スケジュール抑制 / 業務フロー図 (draw.io) の汎用スキル / 長いセッションを Haiku で図にまとめる右ペイン mod (session-digest) |
+| `basic` | utility | 徹底質問 (grill-me) / 10歳向け図解説明 (eli5) / 表現思考 / 日本語の推敲 (yomiyasu) / retro / スケジュール抑制 / 業務フロー図 (draw.io) の汎用スキル / 長いセッションを Haiku で図にまとめる右ペイン mod (session-digest) |
 | `analytics` | utility | 業務データの分析の進め方 (検証・再現性・成果物管理・数値の説明) |
 | `analytics-tools` | infra | プロダクト分析ツール導入 (Amplitude: Web / モバイル / サーバ) |
 | `aws` | infra | private subnet の RDS に Prisma migration を流すマイグレーション用 Lambda 構築 |

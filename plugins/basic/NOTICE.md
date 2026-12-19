@@ -39,3 +39,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+# yomiyasu attribution and license notice
+
+`skills/yomiyasu/` is an unmodified copy of `skills/yomiyasu/` from
+[nanaism/yomiyasu](https://github.com/nanaism/yomiyasu) (version 3.6.0, commit
+`d0cb703cbca12320bbd800bd7a3ec3fd35a03288`), distributed under the MIT License
+(Copyright (c) 2026 nanaism). The license texts are in `skills/yomiyasu/LICENSE`
+and `skills/yomiyasu/UNICODE-LICENSE.txt`.

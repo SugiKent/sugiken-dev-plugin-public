@@ -153,6 +153,6 @@ push が走っている最中に本スキルで metadata を編集しない。
 
 | スキル | 関係 |
 |---|---|
-| **[[01-humanizer-ja]]** | 生成した文言が AI くさくなったときの書き直しに使う |
+| **[[yomiyasu]]** | 生成した文言が AI くさくなったときの推敲に使う（`basic:yomiyasu`） |
 
 - `apps/mobile/fastlane/metadata/README.md` — 各フィールドの上限・運用メモ
