@@ -45,25 +45,37 @@ fn enough(watched: Minutes) -> bool {
 上の `enough` が表示の出し分けにだけ使われるなら、判定はその場で完結する。
 修了証の発行まで複数の処理を通る場合、真偽値だけを渡すと、誰を調べたかが失われる。
 
-Kotlin で受講者と判定結果を結び付ける例を示す。
+Rust で受講者と判定結果を結び付ける例を示す。
 `UserId` と `Minutes` は入力を検査済みの値とする。
+`Graduate` のフィールドを公開しないので、モジュールの外からは `qualify` を通らずに作れない。
 
-```kotlin
-data class Learner(val id: UserId, val watched: Minutes)
+```rust
+pub struct Learner {
+    pub id: UserId,
+    pub watched: Minutes,
+}
 
-class Graduate private constructor(val id: UserId) {
-    companion object {
-        fun qualify(person: Learner): Graduate? =
-            if (person.watched.value >= 300) Graduate(person.id)
-            else null
+pub struct Graduate {
+    id: UserId,
+}
+
+impl Graduate {
+    pub fn qualify(person: &Learner) -> Option<Graduate> {
+        if person.watched.0 >= 300 {
+            Some(Graduate { id: person.id.clone() })
+        } else {
+            None
+        }
     }
 }
 
-fun issue(person: Graduate) = Certificate(person.id)
+pub fn issue(person: &Graduate) -> Certificate {
+    Certificate::new(person.id.clone())
+}
 ```
 
 この例で失敗は視聴時間の不足だけなので、値がないことを呼び出し側で扱う。
-`Graduate.qualify(person)?.let { issue(it) }` なら修了者がいる場合だけ発行できる。
+`Graduate::qualify(&person).map(|g| issue(&g))` なら修了者がいる場合だけ発行できる。
 発行に必要な ID だけを取り出して保持すれば、元の受講者の可変な情報に依存せずに済む。
 
 ## 生成の抜け道を調べる

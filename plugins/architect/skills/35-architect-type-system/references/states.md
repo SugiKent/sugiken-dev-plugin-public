@@ -17,24 +17,36 @@
 
 ## 状態を分けてから操作を定義する
 
-Kotlin の例では、申請の共通項目を省き、状態で変わる項目だけを示す。
+Python の例では、申請の共通項目を省き、状態で変わる項目だけを示す。
+`UserId` は検査済みの値とする。
 
-```kotlin
-sealed interface Application
-object Draft : Application
-data class Submitted(val submittedAt: Instant) : Application
-data class Approved(
-    val submittedAt: Instant,
-    val approvedBy: UserId
-) : Application
+```python
+from dataclasses import dataclass
+from datetime import datetime
+from typing import assert_never
 
-fun submit(draft: Draft, at: Instant) = Submitted(at)
+@dataclass(frozen=True)
+class Draft: ...
 
-fun approve(app: Submitted, by: UserId) =
-    Approved(app.submittedAt, by)
+@dataclass(frozen=True)
+class Submitted:
+    submitted_at: datetime
+
+@dataclass(frozen=True)
+class Approved:
+    submitted_at: datetime
+    approved_by: UserId
+
+Application = Draft | Submitted | Approved
+
+def submit(draft: Draft, at: datetime) -> Submitted:
+    return Submitted(at)
+
+def approve(app: Submitted, by: UserId) -> Approved:
+    return Approved(app.submitted_at, by)
 ```
 
-`approve(Draft, by)` は通らない。承認操作は提出日時を提出済みの値から引き継ぐ。
+`approve(Draft(), by)` は型検査で通らない。承認操作は提出日時を提出済みの値から引き継ぐ。
 承認時に新しい提出日時を受け取る設計では、時刻のすり替えが可能になる。
 
 この宣言だけでは `Approved` を直接作れる。
@@ -43,12 +55,17 @@ fun approve(app: Submitted, by: UserId) =
 
 ## 分岐の漏れを見つける
 
-```kotlin
-fun describe(app: Application): String = when (app) {
-    Draft -> "下書き"
-    is Submitted -> "提出日 ${app.submittedAt}"
-    is Approved -> "承認者 ${app.approvedBy}"
-}
+```python
+def describe(app: Application) -> str:
+    match app:
+        case Draft():
+            return "下書き"
+        case Submitted(submitted_at=at):
+            return f"提出日 {at}"
+        case Approved(approved_by=by):
+            return f"承認者 {by}"
+        case _:
+            assert_never(app)
 ```
 
 状態を定義する仕組みと、使う側で状態を絞り込む仕組みを区別する。

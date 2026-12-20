@@ -8,13 +8,7 @@
 |言語|名前付きデータ型のフィールド|基本スカラーの例|強制の例|
 |---|---|---|---|
 |Rust|構造体と enum の各バリアントの名前付きフィールド|整数、浮動小数、bool、char、String、&str|不変条件の代わりに使う unwrap、expect|
-|Kotlin|データクラスのコンストラクタプロパティと本体の格納プロパティ|整数、浮動小数、Boolean、Char、String|!!、失敗し得る as|
-|Java|record の各成分、データクラスのインスタンスフィールド|数値、文字、真偽値とそのボックス型、String|未確認のダウンキャスト|
-|Go|名前付き struct の明示フィールド。複数名は名前ごと|整数、浮動小数、複素数、bool、string|ok を受け取らない型アサーション|
-|C#|record の位置指定プロパティ、データ型のフィールドと自動プロパティ|数値、bool、char、string|ダウンキャスト、null 抑制|
-|Swift|構造体とクラスの格納プロパティ|整数、浮動小数、Bool、Character、String|as!、強制アンラップ|
 |Python|dataclass、NamedTuple、TypedDict の型注釈付き項目|int、float、complex、bool、str、bytes|typing.cast|
-|Haskell|data の各コンストラクタの名前付きレコードフィールド|Int、Integer、Float、Double、Bool、Char、String、Text|失敗を扱わない fromJust|
 |TypeScript|interface と名前付き type の直下のプロパティ|number、bigint、boolean、string、symbol|as、山括弧の型表明、非 null 表明|
 
 自動生成される裏側のフィールドを二重に数えない。
