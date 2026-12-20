@@ -49,7 +49,8 @@ The following files contain translations or adaptations of the pstack plugin
 originally distributed in [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack)
 by Lauren Tan (poteto):
 
-- `agents/comment-sicko.md` (from `pstack/agents/comment-sicko.md`)
+- `skills/openspec-apply-change/references/comment-cleanup.md` (from
+  `pstack/agents/comment-sicko.md`)
 - `skills/openspec-apply-change/references/` and
   `skills/openspec-apply-change/scripts/decision-log.sh`
 - The comment cleanup (no-comments), verification, multi-model review, and

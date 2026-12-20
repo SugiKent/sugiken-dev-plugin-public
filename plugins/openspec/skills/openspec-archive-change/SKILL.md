@@ -70,7 +70,7 @@ metadata:
    **未コミットの変更が見つかった場合:**
    - 該当のパスを列挙した警告を表示する（別のセッションの差分と区別できなくても列挙する）
    - **AskUserQuestion ツール**で続行の意思を確認する
-   - 呼び出し元が archive の後にコミットすると決めている流れ（orchestration の `apply-commit` など）では、確認せずに続行し、要約に載せる
+   - 呼び出し元が archive の後にコミットすると決めている流れ（orchestration の `110-implement-all-openspec-changes` など）では、確認せずに続行し、要約に載せる
 
 5. **archive 先の重複を確認してからデルタ仕様の同期状態を評価する**
 

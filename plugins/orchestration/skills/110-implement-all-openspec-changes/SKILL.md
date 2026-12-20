@@ -16,8 +16,8 @@ disable-model-invocation: true
 ## 参照する実装スキルと工程
 
 * フロントエンドは `orchestration:frontend-implementation`、バックエンドは `orchestration:backend-implementation` に従って実装する。
-* 高リスクまたは横断的な変更の独立レビューには `orchestration:apply-review` を使う。
-* archive は `openspec:openspec-archive-change`、コミットは `basic:20-commit-meaningful-diffs` に従う。
+* 高リスクまたは横断的な変更の独立レビューは、`references/review-lead.md` を読ませたレビュー統括に任せる。
+* archive は `openspec:openspec-archive-change`、コミットは `basic:20-commit-meaningful-diffs` に従う。コミットは 1 change（または 1 Wave）を 1 つにまとめ、メッセージに change ID を含める。後から change 単位で追えるようにするため。
 
 ## 最終ゴール（最上位の成功条件）
 
@@ -103,6 +103,8 @@ archive 時には、**E2E を全 change 完了後へ集約する延期ポリシ�
 archive 担当には、実装と spec / design / proposal / tasks の差分を確認し、「実装が正しく文書が古い」箇所を archive 前に必ず同期するよう申し送る。実装位置、フレームワークの実挙動、処理順、claim 順などの設計判断を古いまま残して archive してはならない。
 
 コミット対象のファイルと差分を確認し、共有ファイルにある他の change の編集を混ぜない。
+
+archive の前後で `openspec validate --strict` を実行して結果を比べ、今回の change が持ち込んだ失敗だけを解消する。既にあった失敗や、他の change・他のセッションの未コミット変更から来る失敗は止める理由にせず、報告に分けて書く。archive 済み spec を壊すような修正が必要になったら、続行せず判断を仰ぐ。
 
 archive の直前には、Phase 0 の MODIFIED 衝突表と archive 順を再確認する。後続 delta が先行本文を完全に取り込んでいること、ADDED capability が先に archive 済みであること、未完了 task に虚偽のチェックがないことを確認してから archive する。
 

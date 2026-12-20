@@ -197,8 +197,6 @@ The pstack-derived material is in:
 - `plugins/architect/skills/35-architect-interrogate/` (from
   `pstack/skills/interrogate/` and
   `pstack/skills/poteto-mode/references/bugbot-triage.md`)
-- `plugins/architect/agents/architect-interrogate-reviewer.md` (from the
-  reviewer role in `pstack/skills/interrogate/SKILL.md`)
 - `plugins/openspec/skills/openspec-apply-change/references/` and
   `plugins/openspec/skills/openspec-apply-change/scripts/decision-log.sh` (from
   the Feature, Bug fix, and Refactoring playbooks, the Subagents and Writing the
@@ -219,12 +217,14 @@ The pstack-derived material is in:
 - The "根本原因か症状か" and "検証" axes of
   `plugins/architect/skills/35-architect-code-review/SKILL.md` (from
   `pstack/skills/interrogate/references/rubric.md`)
-- `plugins/openspec/agents/comment-sicko.md` (from `pstack/agents/comment-sicko.md`),
+- `plugins/openspec/skills/openspec-apply-change/references/comment-cleanup.md`
+  (from `pstack/agents/comment-sicko.md`),
   and the pstack-derived steps of
   `plugins/openspec/skills/openspec-apply-change/SKILL.md` and
   `plugins/openspec/skills/openspec-propose/SKILL.md` (from
   `pstack/skills/no-comments/SKILL.md` and the poteto-mode workflow)
-- The lead-judgment step of `plugins/orchestration/agents/apply-review.md`
+- The lead-judgment step of
+  `plugins/orchestration/skills/110-implement-all-openspec-changes/references/review-lead.md`
   (from `pstack/skills/interrogate/references/lead-judgment.md`)
 
 Upstream files were taken from commit

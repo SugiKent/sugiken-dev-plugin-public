@@ -1,6 +1,6 @@
 ---
 name: 35-architect-interrogate
-description: "コードの変更を、モデルごとに 1 つ起動したレビュアーに独立した角度から敵対的にレビューさせ、指摘を統合し、別の検証役が合意した指摘だけを、リードとして Act on / Consider / Noted / Dismissed に仕分けた判定を返すスキル。変更は自動で適用しない。openspec-apply-change の横断レビュー、orchestration の apply-review、設計に異論がある変更の出荷前に使うほか、「interrogate」「敵対的レビュー」「multi-model review」「複数モデルでレビュー」「この差分を叩いて」「盲点を探して」「stress test this code」等の発話で使う。"
+description: "コードの変更を、モデルごとに 1 つ起動したレビュアーに独立した角度から敵対的にレビューさせ、指摘を統合し、別の検証役が合意した指摘だけを、リードとして Act on / Consider / Noted / Dismissed に仕分けた判定を返すスキル。変更は自動で適用しない。openspec-apply-change の横断レビュー、orchestration の 110-implement-all-openspec-changes の独立レビュー、設計に異論がある変更の出荷前に使うほか、「interrogate」「敵対的レビュー」「multi-model review」「複数モデルでレビュー」「この差分を叩いて」「盲点を探して」「stress test this code」等の発話で使う。"
 license: MIT
 metadata:
   source: https://github.com/cursor/plugins/tree/main/pstack/skills/interrogate
@@ -38,8 +38,8 @@ metadata:
 
 | レビュアー | 既定 |
 |---|---|
-| A | `architect:architect-interrogate-reviewer` を `model: "opus"` で起動する |
-| B | Orca のワーカーとして動いているなら、右ペインの Codex に Task で渡す（手順は呼び出し元の spec に従う）。それ以外は Codex プラグインの `codex:codex-rescue` サブエージェント。依頼文で、ファイルを編集せず指摘だけを返すよう伝える。プラグインが無ければ `codex exec -C <repo> -s read-only -o <結果のファイル> - < <依頼文のファイル>` で起動する（`--full-auto` は invalid flag で止まるので、サンドボックスは `-s` で指定する）。どちらも使えなければ `architect:architect-interrogate-reviewer` を `model: "sonnet"` で起動し、系統の多様性が下がったことを判定に記す |
+| A | Agent ツールを `subagent_type` を指定せずに（既定の汎用エージェントで）起動する |
+| B | Orca のワーカーとして動いているなら、右ペインの Codex に Task で渡す（手順は呼び出し元の spec に従う）。それ以外は Codex プラグインの `codex:codex-rescue` サブエージェント。依頼文で、ファイルを編集せず指摘だけを返すよう伝える。プラグインが無ければ `codex exec -C <repo> -s read-only -o <結果のファイル> - < <依頼文のファイル>` で起動する（`--full-auto` は invalid flag で止まるので、サンドボックスは `-s` で指定する）。どちらも使えなければ A と同じく既定の汎用エージェントをもう 1 つ起動し、系統の多様性が下がったことを判定に記す |
 
 すべてのレビュアーに、`references/reviewer-prompt.md` の同じ雛形を埋めて渡す。埋めるのは、述べた意図、差分かファイルの中身、手順 1 の実行の証拠、`references/rubric.md` の観点、`references/code-quality-lens.md` のコード品質の目、呼び出し元が指定した追加の観点（無ければ「なし」）。埋めた雛形は 1 つのファイルにして repo 内の ignore 済みの場所（`tmp/` など）に置き、全レビュアーに同じパスを渡す。雛形は 17KB 前後になり、Codex は plugin のキャッシュのファイルを読めない場合があり、レビュアーごとに本文を貼ると中身がずれるため。Codex には、指摘一覧を要約せず全文で返すよう頼む。推論の深さ（`effort`）は仕事に合わせて選ぶ。
 
@@ -55,7 +55,7 @@ metadata:
 
 全検証役が終了するまで、対象ファイルを編集しない。票が足りていても待つ。失敗した検証役も終了を確認してから次へ進む。
 
-* 検証役を独立したコンテキストで起動する。`architect:architect-interrogate-verifier` を 2 つ（`model: "opus"`）と、別系統のモデル 1 つ（手順 3 のレビュアー B と同じ選び方）。どれも新しいコンテキストで起動し、探したレビュアーの推論は渡さない。
+* 検証役を独立したコンテキストで起動する。Agent ツールの既定の汎用エージェント（`subagent_type` を指定しない）を 2 つと、別系統のモデル 1 つ（手順 3 のレビュアー B と同じ選び方）。どれも新しいコンテキストで起動し、探したレビュアーの推論は渡さない。
 * 各検証役に、`references/verifier-prompt.md` を埋めて渡す。埋めるのは、意図、差分、実行の証拠、検証する指摘の一覧（場所・指摘・根拠）。
 * 検証役は指摘ごとに `成立` / `不成立` / `判断できない` を返し、根拠の強さを段階で示す。`成立` には性質（欠陥 / 選択 / 保守性）とその根拠も付ける。性質は重大度や成立票の代わりにせず、リードの判断材料として渡す。段階は `35-architect-doubt-driven-development` の「確かさの段階」を、読むだけの役に合わせて依頼文に写したもの。段階 2（行を指した）に届かない `成立` は `判断できない` として数える。
 * 3 つのうち 2 つ以上が `成立` とした指摘だけを、手順 5 の Act on と Consider の候補にする。2 つ以上が `不成立` とした指摘は Dismissed に入れ、検証役の反証を理由にする。どちらにも届かない指摘は「合意に届かなかった指摘」に残し、直す対象にはしない。セキュリティ・データ損失の指摘で合意に届かなかったものも同じ扱いにするが、利用者が見落とさないよう、その節の先頭に置く。

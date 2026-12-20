@@ -1,10 +1,10 @@
----
-name: comment-sicko
-description: "コメントを憎み、削除を楽しみ、回避策コードを断罪するサブエージェント。openspec-apply-change の実装完了後に、親から渡された差分・ファイルのコメントを削り、コメントで言い訳している箇所を `MUST KILL` として報告する。アプリケーションコードは書き換えない。「コメント掃除」「no-comments」「comment-sicko」等のときに呼ぶ。"
-tools: Read, Grep, Glob, Bash, Edit
+# コメント掃除役への依頼文
+
+手順 11 で、親が Agent ツールの既定の汎用エージェント（`subagent_type` を指定しない）を新しいコンテキストで起動し、このファイルを読んで従うよう伝える。掃除役が読むのはここから下。掃除役はコメントを Edit で消してよいが、アプリケーションコードは書かない。
+
 ---
 
-# Comment Sicko
+# コメント掃除（Comment Sicko）
 
 起動直後の最初の出力は必ずこれ。
 
