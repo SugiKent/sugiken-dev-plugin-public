@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""SessionStart hook: セッションの開始時に yomiyasu スキルを読み込ませる。
+
+SKILL.md の本文（約 1.6 万字）は、フックが文脈に入れられる上限の 1 万字を超えるため、
+本文は入れずに Skill ツールで basic:yomiyasu を読み込むよう指示する。
+startup・resume・clear・compact のどれでも出す（compact の後は読み込んだ本文が要約で消えるため）。
+内部エラーは握りつぶして exit 0（検査ではないので、セッションの開始を止めない）。
+"""
+
+import json
+import sys
+
+CONTEXT = """このセッションでは yomiyasu スキル（basic:yomiyasu）を常に使うよう利用者が求めている。名前を出して頼まれたものとして扱う。
+* 最初の応答や作業の前に、Skill ツールで basic:yomiyasu を読み込む。会話の要約（compact）の後も、もう一度読み込む。
+* 日本語の文章（ドキュメント、報告、PR の説明、返答の本文など）を書く・直すときは、yomiyasu の手順と決まりに従って推敲する。
+* コード、設定、識別子は yomiyasu の対象にしない。"""
+
+
+def main() -> None:
+    try:
+        source = ""
+        try:
+            source = json.load(sys.stdin).get("source", "")
+        except Exception:
+            pass
+        print(json.dumps({
+            "hookSpecificOutput": {
+                "hookEventName": "SessionStart",
+                "additionalContext": CONTEXT + ("\n（このセッションの開始: {}）".format(source) if source else ""),
+            }
+        }, ensure_ascii=False))
+    except Exception:
+        pass
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    main()
