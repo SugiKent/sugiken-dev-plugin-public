@@ -196,6 +196,8 @@ tasks は、それぞれ確かめられる状態で終わる小さな単位の�
 
 # 設計の形を決める
 
+型のある言語で業務ルールを扱うなら、`architect:35-architect-type-system` の「設計と実装」に従い、検証済みの値を作る場所と受け取る型を design に残す。
+
 design を書く前に、データの形を名指しし、それをまとめる構造を `architect:35-architect-principle` の Model the Domain で選ぶ（散らばった真偽値より状態機械、分岐より表や登録簿、繰り返す形の前提より型付きのモデル）。新しい要求は、既存の設計に継ぎを当てず、最初からその要求があった前提で設計し直す（Redesign from First Principles）。足す前に、この change で不要になるものを消せないかを見る（Subtract Before You Add）。
 
 change が関数の境界をまたぐ新しい型・モジュール・公開 API・データの持ち方を伴うなら、`architect:35-architect-sketch` の Phase A と Phase B を回す。

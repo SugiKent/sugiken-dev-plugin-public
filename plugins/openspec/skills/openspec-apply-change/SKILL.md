@@ -117,6 +117,7 @@ OpenSpec の change の tasks を実装する。
 
    最初の task に入る前に:
    * design に書かれたデータの形と、それをまとめる構造（`architect:35-architect-principle` の Model the Domain）を名指しする。apply で新しく選ばない。design に型のスケッチがあれば、それが約束になる（`architect:35-architect-sketch` の Phase D）。スケッチがなくても、tasks に `skip: <理由>` と従う既存の契約が書かれ、その契約が実在し、task が新しい公開契約も未決の仕様も持ち込まないなら、その既存契約を約束として着手する。どちらもなければ `openspec:openspec-propose` へ戻す。
+   * 型のある言語で業務ルールを扱うなら、`architect:35-architect-type-system` を読み、設計の範囲で「設計と実装」に従う。「実装前後の確認」は最初の編集前に始め、セッション終了時に結果を報告する。
    * 実装する task の面に合わせて、フロントエンドは `orchestration:frontend-implementation`、バックエンドは `orchestration:backend-implementation` の SKILL.md を、最初の編集の前に Read で読む。委任するときは `references/task-feature.md` の「渡すもの」に従う。
 
    保留中の各 task について:
