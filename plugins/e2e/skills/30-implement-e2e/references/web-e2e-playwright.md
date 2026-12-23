@@ -118,6 +118,8 @@ expect(await page.getByRole('heading').isVisible()).toBe(true);
 
 auto-retry 対象 matcher: `toBeVisible / toHaveText / toContainText / toHaveURL / toHaveCount / toHaveScreenshot / toBeEnabled / toBeChecked / toHaveAttribute` 等。
 
+「表示されていない」ことは、対象が 1 つに決まるなら `toBeHidden()`、複数に当たりうるなら `filter({ visible: true })`（v1.51 以降）で絞ってからの `toHaveCount(0)` で確かめる。`getByText` や `getByTestId` は DOM に残っている隠れた要素にも当たるので、`toHaveCount(0)` だけでは表示の有無を確かめられない。
+
 ### 2-3. 待機戦略
 
 - `page.waitForTimeout(N)` は **完全禁止**（flaky の最大要因）。
@@ -130,6 +132,9 @@ const responsePromise = page.waitForResponse(/\/api\/users/);
 await page.getByRole('button', { name: '保存' }).click();
 await responsePromise;
 ```
+
+- 開閉や移動の遷移がある要素は、遷移が終わった状態を assertion で待ってから、位置を測る・スクロールする。途中で測ると、偽の重なりやずれが出る。
+- `fill()` は欄からフォーカスを外さない。欄を離れたときに保存・送信する作りでは、`blur()` を直接呼ぶより、次の欄のクリックや Tab など利用者と同じ操作で離れるほうを優先する。
 
 ### 2-4. テスト独立性
 
