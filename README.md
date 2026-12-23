@@ -68,6 +68,32 @@ description による自動呼び出しは従来どおり機能する。
 - skill の数字接頭辞は MVP 開発のフェーズ順を表す (00 準備 → 01 構想 → … → 110 全実装)
 - skill を追加するときは、どの plugin (カテゴリ) に属するかを決めて `plugins/<name>/skills/` に置く
 - 使わなくなった plugin は `archive/` に移し、marketplace から外す（一覧は [archive/README.md](archive/README.md)）
+- plugin の変更は同じコミットで [CHANGELOG.md](CHANGELOG.md) にも書く
+
+### CHANGELOG
+
+`plugins/` か `.claude-plugin/` を変えたのに `CHANGELOG.md` を変えていないコミットは、フック `.githooks/commit-msg` が止める。clone しただけでは動かないので、clone ごとに 1 回だけ有効にする。
+
+```bash
+git config core.hooksPath .githooks
+```
+
+書き方は次のとおり。
+
+* 読み手は plugin を使う人。コミットの件名を写さず、使う人にとって何が変わったかを書く。
+* コミットする日の `## YYYY-MM-DD` の下に書く。無ければ一番上に足す。
+* 「使い方が変わる変更」「追加」「変更」「修正」の順に `###` の見出しを置き、当てはまるものだけを使う。呼び方や既定の動作が変わるもの、削除、改名は「使い方が変わる変更」に入れ、代わりの方法も書く。
+* 項目は `* **plugin 名**: 変更の内容` の形で書く。`openspec` は上げた後の `version` を付けて `* **openspec 0.13.0**: …` とする。
+* 同じ日に同じものを直したら、項目を増やさず、その日の項目を書き直す。
+* 公開リポジトリなので、社内のプロジェクト名、個人名、手元のパス、セッションの内容を書かない。
+
+使う人に影響しない変更は `CHANGELOG.md` に書かず、コミットメッセージに理由の行を足す。この行があれば、フックはコミットを止めない。
+
+```text
+No-Changelog: テストだけの変更
+```
+
+merge・revert・cherry-pick・rebase はフックが止めない。revert で使い方が元に戻るときは、`CHANGELOG.md` にも書く。
 
 ## Third-party notices
 

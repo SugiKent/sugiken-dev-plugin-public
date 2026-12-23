@@ -1,0 +1,38 @@
+#!/bin/bash
+# プラグインの配布物を変えるコミットに CHANGELOG.md の変更が無ければ止める。
+# 有効にする方法と書き方の決まりは README.md の「CHANGELOG」。
+
+git_path() { git rev-parse --git-path "$1"; }
+
+# merge・revert・cherry-pick・rebase は、すでにあるコミットを取り込む操作なので調べない。
+for state in MERGE_HEAD REVERT_HEAD CHERRY_PICK_HEAD rebase-merge rebase-apply; do
+  [ -e "$(git_path "$state")" ] && exit 0
+done
+grep -q '^This reverts commit [0-9a-f]' "$1" && exit 0
+
+grep -Eq '^No-Changelog:[[:space:]]*[^[:space:]<]' "$1" && exit 0
+
+base=$(git rev-parse -q --verify HEAD) || base=$(git hash-object -t tree /dev/null)
+
+# amend では、git が元のコミットの作者の日時をフックに渡す。直した後のコミット全体を調べる。
+if [ -n "$GIT_AUTHOR_DATE" ] && [ "${GIT_AUTHOR_DATE#@}" = "$(git log -1 --format=%ad --date=raw 2>/dev/null)" ]; then
+  base=$(git rev-parse -q --verify HEAD^) || base=$(git hash-object -t tree /dev/null)
+fi
+
+changed() { ! git diff --cached --quiet --no-renames "$@"; }
+
+changed "$base" -- plugins .claude-plugin || exit 0
+changed --diff-filter=AM "$base" -- CHANGELOG.md && exit 0
+
+cat >&2 <<'MSG'
+コミットを止めました: プラグインの配布物（plugins/ か .claude-plugin/）を変えていますが、CHANGELOG.md の変更が入っていません。
+
+CHANGELOG.md に、プラグインを使う人にとって何が変わるかを書き、git add CHANGELOG.md してから、もう一度コミットしてください。
+  * 今日の日付の見出し（## YYYY-MM-DD）の下に書く。無ければ一番上に足す
+  * 「使い方が変わる変更」「追加」「変更」「修正」のどれかの見出し（###）の下に、「* **プラグイン名**: 何が変わったか」の形で書く
+  * 書き方の決まりは README.md の「CHANGELOG」にある
+
+使う人に影響しない変更（誤字の直し、テストだけの変更など）なら、CHANGELOG.md を変えずに、コミットメッセージに次の 1 行を足してください。
+  No-Changelog: <影響しない理由>
+MSG
+exit 1
