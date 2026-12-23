@@ -68,7 +68,7 @@ metadata:
 * ユーザーにしか決められない判断は回答待ちとし、推奨案、その理由、ユーザーが代わりに指示できることを報告する。
 * ユーザーが名指しした関門と、取り消せない操作（`architect:35-architect-principle` の `references/principles/never-block-on-the-human.md` が挙げるもの）は、委任があってもユーザーを待つ。
 * 呼び出し元が PR 上の質問と回答の手順を指定しているなら、その経路を使う。回答待ちの判断を合意済みとして扱わない。
-* SDD の propose では、ここで決めた判断を成果物に書き、apply に判断を残さない（`openspec-propose` の「apply に判断を残さない」）。SDD の apply にはこの節を当てない。apply は判断せず、判断が要る場面は propose へ戻すため。
+* SDD では、propose が決めること（`openspec-propose` の「propose と apply の分担」）にこの節を当て、決めた判断を成果物に書く。実装のやり方は apply が決めるので、ここで詰めない。
 
 ## 終了
 

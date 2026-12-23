@@ -15,7 +15,7 @@ disable-model-invocation: true
 
 ## 参照する実装スキルと工程
 
-* フロントエンドは `orchestration:frontend-implementation`、バックエンドは `orchestration:backend-implementation` に従って実装する。
+* フロントエンドは `orchestration:frontend-implementation`、バックエンドは `orchestration:backend-implementation` に従って実装する。担当者には `openspec:openspec-apply-change` の「apply が決めること・止まること」と「手順」の 7（実装と task の完了）も読ませる。担当者が止まったら、オーケストレーターが `openspec:openspec-propose` の「apply から戻ったとき」を回す。
 * 高リスクまたは横断的な変更の独立レビューは、`references/review-lead.md` を読ませたレビュー統括に任せる。
 * archive は `openspec:openspec-archive-change`、コミットは `basic:20-commit-meaningful-diffs` に従う。コミットは 1 change（または 1 Wave）を 1 つにまとめ、メッセージに change ID を含める。後から change 単位で追えるようにするため。
 
@@ -40,7 +40,7 @@ Phase 6  報告
 
 各 change の proposal・design・tasks・spec delta を読み、少なくとも次を含む change 台帳を作る。実装順と archive 順は同じとは限らないため、両方を別の列で管理する。
 
-* change が新設する capability、依存する capability、変更する共有ファイル
+* change が新設する capability、依存する capability、変更しそうな共有ファイル（proposal の影響範囲・design・コードから見積もる。tasks には目的だけが書かれる）
 * ADDED / MODIFIED / REMOVED ごとの capability と requirement 見出し
 * 同一 capability の同一 requirement を MODIFIED する change の組合せ
 * 実装依存、archive 依存、レビュー実施地点
@@ -77,13 +77,13 @@ E2E 基盤がない場合は、E2E 基盤そのものを暗黙に新設せず、
 
 ## change 単位では E2E を行わない
 
-各 change の担当者には、E2E テストの作成、`40-run-and-report-e2e` の invoke、E2E 成功の完了条件化を指示しない。change 単位では実装、必要な unit / integration test、必要な場合だけのレビュー、archive、commit までを担当させる。
+各 change の担当者には、E2E テストの作成、`40-run-and-report-e2e` の invoke、E2E 成功の完了条件化を指示しない。change 単位では実装、必要な unit / integration test、task の確かめ方の実行（画面で確かめるものは、E2E のテストを書かず、ブラウザを操作して一度通す）、必要な場合だけのレビュー、archive、commit までを担当させる。
 
 archive 時には、**E2E を全 change 完了後へ集約する延期ポリシー**と、対象 change に必要なレビュー・タスクの完了条件を確認する。これにより、個別 change の E2E 未実行だけを理由に archive を止めず、最終ゴールとしての E2E オールグリーンは Phase 4 で担保する。
 
 ## Phase 3 の途中結合レビューと後続 change の発行
 
-結合レビューは全 change 完了後だけに行わない。土台となる change が複数積み上がった時点、依存関係の境界、状態機械・非同期処理・永続化・共有 contract が結合された時点で、独立コンテキストのレビュアーに実装済みコード全体を読ませる。unit test が全緑でも、イベント逆順完了、開始途中の競合、例外時の Promise 未解決、補償処理、DB 更新順のような結合上の不変条件を重点的に確認する。
+結合レビューは全 change 完了後だけに行わない。土台となる change が複数積み上がった時点、依存関係の境界、状態機械・非同期処理・永続化・共有 contract が結合された時点で、独立コンテキストのレビュアーに実装済みコード全体を読ませる。実装のやり方は各 change の apply が決めるので、change をまたいだ構造の食い違いもここで見る。unit test が全緑でも、イベント逆順完了、開始途中の競合、例外時の Promise 未解決、補償処理、DB 更新順のような結合上の不変条件を重点的に確認する。
 
 レビューで既存 change のスコープを超える欠陥を見つけたら、既存 change を膨らませない。新規 OpenSpec change を発行し、後続の実装・archive 対象として台帳へ追加する。新規 change の proposal / design / tasks には、発見根拠となるレビュー結果のファイルパスを **必読資料** として記載し、委譲指示にも同じパスを含める。これにより元 change の完了条件を曖昧にしない。
 
@@ -94,8 +94,8 @@ archive 時には、**E2E を全 change 完了後へ集約する延期ポリシ�
 レビュー指摘を実装側へ返すときは、修正対象のコードだけでなく、そのコードの前提・手順・契約を記している OpenSpec 文書を特定する。通常は `design.md`、`tasks.md`、proposal、spec delta が対象になる。
 
 * 実装が仕様どおりで文書だけが古い場合は、**同じ修正作業で根拠文書も更新する**。実行すると失敗する手順や、現実と異なる設計判断を残さない。
-* 文書が正で実装が逸脱している場合は、文書を実装に合わせて書き換えず、実装を文書へ戻す。仕様変更が必要なら、変更理由と影響を明示して change の文書を更新する。
-* `tasks.md` の完了チェックは、コードと根拠文書の両方が整合した後に付ける。修正後の再レビューでは、この整合性も確認対象に含める。
+* 文書が正で実装が逸脱している場合は、文書を実装に合わせて書き換えず、実装を文書へ戻す。仕様変更が必要なら、`openspec:openspec-propose` の「apply から戻ったとき」に従って決め直す。
+* `tasks.md` の完了チェックは、task の確かめ方を実行して目的の達成を見て、コードと根拠文書が整合した後に付ける。修正後の再レビューでは、この整合性も確認対象に含める。
 * 外部要因（資格情報・第三者サービス・環境障害など）で実行できない task は、`- [x]` にしない。未チェックのまま理由、試行した内容、再実行条件を `tasks.md` または archive 申し送りに注記する。未実行を成功として記録することは禁止する。
 
 ## archive 前の文書同期とゲート

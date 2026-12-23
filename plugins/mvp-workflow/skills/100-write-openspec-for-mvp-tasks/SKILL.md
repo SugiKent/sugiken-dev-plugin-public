@@ -20,7 +20,7 @@ disable-model-invocation: true
 * 選択スキーマの成果物間に矛盾がないか。
 * `docs/mvp/` を中心とした docs 内のドキュメントとの矛盾がないか。
 * 先行 change との矛盾、依存漏れ、考慮漏れがないか。
-* 実装に必要な判断が確定しているか。
+* `openspec:openspec-propose` の「propose と apply の分担」で propose が決めることが確定しているか。tasks が目的と確かめ方で書かれているか。
 
 # 完了報告
 
