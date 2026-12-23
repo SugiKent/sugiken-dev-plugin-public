@@ -20,6 +20,7 @@
 * **architect**: `35-architect-interrogate` は、検証役が新しく見つけた問題もリードが確かめて仕分け、再現の付いた指摘は本番と同じ条件で起きるかを確かめる。`35-architect-security` に権限の範囲を変えるときの洗い出しを、`35-architect-db-design` に複数行のロックの順をそろえる決まりを足した。
 * **orchestration**: `backend-implementation` に共有キャッシュで古い値が残る経路を、`frontend-implementation` に blur が出ずに入力が送られない場合を足した。
 * **e2e**: `30-implement-e2e` の Playwright の手引きに、隠れた要素を数えない検査、遷移が終わるのを待つこと、`fill()` の後の欄の離れ方を足した。
+* **basic**: `20-commit-meaningful-diffs` は、ファイルの一部だけをコミットしたときに、コミットの中身も確かめる。
 
 ## 2026-12-21
 
