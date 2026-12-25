@@ -17,6 +17,7 @@ OpenSpec の change の tasks を実装する。tasks には達成したい目�
 |---|---|
 | 手順 7 で仕事の性質に合わせて | `references/task-feature.md`（新しい振る舞いと、サブエージェントへの委任）、`references/task-bug-fix.md`（不具合。機能を作る途中や手順 9 で見つかったものも）、`references/task-refactoring.md`（構造だけ） |
 | 関数の境界をまたぐ構造を決めるとき | `architect:35-architect-sketch` |
+| 手順 7 の最初の編集か委任の前 | 触る面に合わせて `orchestration:frontend-implementation`・`orchestration:backend-implementation` |
 | 実装と確認の拠り所 | `architect:35-architect-principle` の「作業の原則」（当てる原則のファイルを読む） |
 | UI を作る・直すとき | `design:design`、文言は `design:stop-describing-ui`、手順 9 の監査は `design:ux-heuristics` も |
 | 手順 10 の横断レビュー | `architect:35-architect-interrogate`。UI を含む change では `design:stop-describing-ui` を追加の観点に入れる |
@@ -104,7 +105,7 @@ UI の配置・構成・部品・見た目と、固定されていない文言�
    * 関係するコードを読み、データの形とそれをまとめる構造（`architect:35-architect-principle` の Model the Domain）を決める。関数の境界をまたぐ新しい構造が要るなら、`architect:35-architect-sketch` で形の違う案を比べてから書く。既存のパターンに沿う変更や小さな変更では省く。
    * 仕事を、それぞれ確かめて終われる単位に分け、順番を決める（Sequence Work into Verifiable Units）。分け方は自分のタスクリストに持ち、tasks ファイルには書き足さない。1 つの単位が複数の目的にまたがってもよい。
    * 型のある言語で業務ルールを扱うなら、`architect:35-architect-type-system` に従う。「実装前後の確認」は最初の編集前に始める。
-   * 触る面に合わせて `orchestration:frontend-implementation`・`orchestration:backend-implementation` の SKILL.md を、最初の編集の前に Read で読む。委任するときは `references/task-feature.md` の「サブエージェントに任せるとき」に従う。
+   * 触る面の実装スキル（冒頭の表）を、最初の編集か委任の前に Skill ツールで読み込む（使えなければ SKILL.md を Read で読む）。委任するときは `references/task-feature.md` の「サブエージェントに任せるとき」に従う。
 
    実装しながら:
    * 目的に要る最小の変更にする。UI だけは「UI の最終決定」に従い周辺まで見る。

@@ -11,7 +11,7 @@
 ### 変更
 
 * **basic**: `yomiyasu` を常に使う設定で、検査が読めない場所（作業フォルダの外と、点で始まる名前のファイル・フォルダ）にある原稿は標準入力で渡すよう、セッションの開始時に伝える。
-* **openspec 0.13.2**: `openspec-sync-specs` と `openspec-archive-change` は、同期の前から出ている strict の失敗では止まらず、同期で増えた失敗だけで判定する。同期で検証に落ちるようになったほかの change は、直さずに報告する。
+* **openspec 0.13.2**: `openspec-sync-specs` と `openspec-archive-change` は、同期の前から出ている strict の失敗では止まらず、同期で増えた失敗だけで判定する。同期で検証に落ちるようになったほかの change は、直さずに報告する。`openspec-apply-change` は、画面やサーバーの実装スキル（`orchestration` の `frontend-implementation`・`backend-implementation`）を Skill ツールで読み込む。
 
 ## 2026-12-23
 

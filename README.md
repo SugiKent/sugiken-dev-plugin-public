@@ -51,7 +51,7 @@ description による自動呼び出しは従来どおり機能する。
 他の plugin の skill を呼ぶものがある。使うときは呼ばれる側も入れる。
 
 * `mvp-workflow` の `100-write-openspec-for-mvp-tasks` → `openspec` とその依存 plugin
-* `openspec` → `architect` / `basic` / `design`
+* `openspec` → `architect` / `basic` / `design` / `orchestration`
 * `orchestration` → `openspec` / `e2e` / `architect` / `basic` / `design`
 
 2026-12-05　retro などのスキルは `.claude/rules/` にファイルを新規作成せず、既存ファイルにも追記しない。既存ファイルは読んで従う。
