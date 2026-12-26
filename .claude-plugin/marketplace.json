@@ -16,8 +16,8 @@
       "category": "workflow"
     },
     {
-      "name": "exteme",
-      "source": "./plugins/exteme",
+      "name": "extreme",
+      "source": "./plugins/extreme",
       "description": "設計の対話から実装・検証までを同じセッションで進めるスキル",
       "category": "workflow"
     },

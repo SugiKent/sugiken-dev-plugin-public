@@ -6,6 +6,16 @@
 
 記録は 2026-10-23 から始まる。書き方の決まりは [README の「CHANGELOG」](README.md#changelog) にある。
 
+## 2026-12-27
+
+### 使い方が変わる変更
+
+* **extreme**: プラグイン名を `exteme` から `extreme` に修正した。スキルは `/extreme:develop` で呼び出す。`exteme@sugiken-dev-public` を有効にしている設定は `extreme@sugiken-dev-public` に直す。
+
+### 追加
+
+* **extreme**: 申し送り CSV の lint を追加した。Claude Code では CSV の追加・更新時に lint を実行し、作業の終了時に追記漏れを一度確認する。
+
 ## 2026-12-26
 
 ### 使い方が変わる変更

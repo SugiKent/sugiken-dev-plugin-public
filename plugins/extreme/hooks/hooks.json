@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "UserPromptExpansion": [
+      {
+        "matcher": "^extreme:develop$",
+        "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/followups.py\""}]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Skill|Write|Edit|MultiEdit|Bash|PowerShell)$",
+        "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/followups.py\""}]
+      }
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/followups.py\""}]}
+    ],
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/followups.py\""}]}
+    ],
+    "SessionEnd": [
+      {"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/followups.py\""}]}
+    ]
+  }
+}
