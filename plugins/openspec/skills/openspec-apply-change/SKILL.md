@@ -221,7 +221,7 @@ spec ごとの実装が終わったら、`architect:35-architect-interrogate` �
 
 ## 補助的なレビュー観点
 
-`35-architect-*` の接頭辞で始まる Skill は、必要に応じて横断レビューの観点として参照・指定する。特に設計品質は `35-architect-code-review`、設計原則は `35-architect-principle`、入力・認証・認可・データ保存・外部連携を扱う変更は `35-architect-security` を参照する。
+`35-architect-*` の接頭辞で始まるスキルは、必要に応じて起動済みの横断レビューに観点として渡す。設計品質には `architect:35-architect-interrogate` の手順 3 で渡す共通の観点を使う。設計原則には `35-architect-principle`、入力・認証・認可・データ保存・外部連携を扱う変更には `35-architect-security` を参照する。
 
 # 11. コメント掃除（no-comments）
 

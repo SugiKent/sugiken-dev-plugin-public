@@ -67,5 +67,5 @@ description: "自明でない設計判断・実装方針・安全性の主張に
 
 ## 他スキルとの関係
 
-* 書き上がった差分を複数モデルで叩くなら `35-architect-interrogate`、変更の品質を評価するなら `35-architect-code-review` を使う。確認すべき前提は、領域に応じて `35-architect-db-design`、`35-architect-security`、`35-architect-principle` から取る。
+* 書き上がった差分のレビューには `35-architect-interrogate` を使う。1 人で品質を評価するなら「単独レビュー」、複数のモデルで盲点を探すなら「複数モデルの敵対的レビュー」に従う。確認すべき前提は、領域に応じて `35-architect-db-design`、`35-architect-security`、`35-architect-principle` から取る。
 * 「安全の要になる事実」と「確かさの段階」は、[cursor/plugins の `blast-radius`](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md) を取り込んだもの。

@@ -32,7 +32,7 @@ description による自動呼び出しは従来どおり機能する。
 | `openspec` | workflow | OpenSpec の change ワークフローと、全 change の横断整合性レビューを行う日本語化スキル集。propose は達成したい目的と確かめ方を決め、作り方は apply が決める。propose・apply が手順の中で grill-me・architect・retro の各 skill を呼び、試作で分岐を決め、実物で確かめ、多モデルでレビューする |
 | `orchestration` | workflow | openspec/changes 全実装のオーケストレーション / 完了済み change の archive (orca-113) / リポジトリ品質点検 (120) |
 | `extreme` | workflow | `/extreme:develop` で設計の対話から実装・検証までを同じセッションで進める。Claude Code では申し送り CSV の更新時に lint を実行し、作業の終了時に追記漏れを確認する |
-| `architect` | quality | 設計原則 (SOLID/KISS/YAGNI/DRY と作業の原則 24 本) / 設計スケッチ (構造の異なる案の競作と統合) / コードレビュー / 複数モデルの敵対的レビュー (interrogate) / 重大バグ検出 / DB 設計 / 疑い駆動開発 / セキュリティ / 依存監査 / テスト監査 |
+| `architect` | quality | 設計原則 (SOLID/KISS/YAGNI/DRY と作業の原則 24 本) / 設計スケッチ (構造の異なる案の競作と統合) / 単独の品質レビューと複数モデルの敵対的レビュー (interrogate) / 重大バグ検出 / DB 設計 / 疑い駆動開発 / セキュリティ / 依存監査 / テスト監査 |
 | `mobile-store` | workflow | モバイルアプリのストアメタデータ運用 (実装とストア文言のドリフト解消) |
 | `marketing` | workflow | 公開済みプロダクトのマーケティング運用 (現状分析・打ち手の優先順位付け) |
 | `e2e` | quality | 網羅的 E2E の 4 フェーズ分解。Web=Playwright, モバイル=Maestro |

@@ -10,7 +10,7 @@
 
 | 読ませるスキル | 観点 | 起動基準 |
 |---|---|---|
-| `architect:35-architect-code-review` | 正確性 / 可読性 / アーキテクチャ / セキュリティ / パフォーマンスの 5 軸 | **必須**（全 change） |
+| `architect:35-architect-interrogate` の「単独レビュー」 | スキルの共通の評価軸に沿ったコード品質 | **必須**（全 change で 1 人） |
 | `architect:35-architect-principle` | 変更容易性 / SOLID / KISS・YAGNI / DRY / 関心の分離 / 過剰設計の見極め | 新しいクラス・モジュール・レイヤー・抽象を導入する、または既存構造を再設計する change なら起動 |
 | `architect:35-architect-security` | 入力検証 / 認証認可 / データ保存 / 外部連携 / 脅威モデリング | 外部入力・認証認可・データ保存・外部連携を **少しでも** 触るなら必須 |
 | `architect:35-architect-db-design` | スキーマ / リレーション / インデックス / マイグレーション / 並行更新 | スキーマ変更・マイグレーションを含むなら必須 |
@@ -33,7 +33,7 @@
 ```
 ## レビュー統括結果: <CHANGE_ID>
 - 判定: 承認 / 変更要求
-- 起動した専門レビュアー: [35-architect-code-review, 35-architect-security, ...]（各判定）
+- 起動した専門レビュアー: [35-architect-interrogate（単独レビュー）, 35-architect-security, ...]（各判定）
 ### 指摘（重大度順）
 - [blocker/major/minor/nit] [Act on/Consider/Noted] <ファイル:行> — <指摘と修正提案>
 ### Dismissed

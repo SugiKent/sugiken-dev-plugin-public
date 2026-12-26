@@ -196,7 +196,9 @@ The pstack-derived material is in:
   Investigation playbook)
 - `plugins/architect/skills/35-architect-interrogate/` (from
   `pstack/skills/interrogate/` and
-  `pstack/skills/poteto-mode/references/bugbot-triage.md`)
+  `pstack/skills/poteto-mode/references/bugbot-triage.md`), including the
+  "根本原因か症状か" and "検証" axes in `references/rubric.md` (from
+  `pstack/skills/interrogate/references/rubric.md`)
 - `plugins/openspec/skills/openspec-apply-change/references/` and
   `plugins/openspec/skills/openspec-apply-change/scripts/decision-log.sh` (from
   the Feature, Bug fix, and Refactoring playbooks, the Subagents and Writing the
@@ -214,9 +216,6 @@ The pstack-derived material is in:
 - The "安全の要になる事実" and "確かさの段階" parts of
   `plugins/architect/skills/35-architect-doubt-driven-development/SKILL.md`
   (from `pstack/skills/blast-radius/SKILL.md`)
-- The "根本原因か症状か" and "検証" axes of
-  `plugins/architect/skills/35-architect-code-review/SKILL.md` (from
-  `pstack/skills/interrogate/references/rubric.md`)
 - `plugins/openspec/skills/openspec-apply-change/references/comment-cleanup.md`
   (from `pstack/agents/comment-sicko.md`),
   and the pstack-derived steps of

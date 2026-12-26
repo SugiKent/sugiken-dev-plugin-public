@@ -10,11 +10,16 @@
 
 ### 使い方が変わる変更
 
+* **architect**, **dev-utils**, **extreme**, **orchestration**: `35-architect-code-review` を `35-architect-interrogate` に統合した。旧スキルを呼んでいる設定や自作スキルは `architect:35-architect-interrogate` の「単独レビュー」を使うように直す。複数モデルでレビューする手順も引き続き同じスキルから使える。
 * **extreme**: プラグイン名を `exteme` から `extreme` に修正した。スキルは `/extreme:develop` で呼び出す。`exteme@sugiken-dev-public` を有効にしている設定は `extreme@sugiken-dev-public` に直す。
 
 ### 追加
 
 * **extreme**: 申し送り CSV の lint を追加した。Claude Code では CSV の追加・更新時に lint を実行し、作業の終了時に追記漏れを一度確認する。
+
+### 変更
+
+* **openspec 0.14.1**: `openspec-apply-change` の横断レビューで、設計品質の評価に `35-architect-interrogate` の共通の観点を使う。レビュアーの人数は各手順の規定どおり。
 
 ## 2026-12-26
 
