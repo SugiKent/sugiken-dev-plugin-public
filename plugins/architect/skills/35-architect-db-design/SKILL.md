@@ -153,4 +153,4 @@ CREATE UNIQUE INDEX one_active_subscription
 
 ## 関連項目
 
-設計思想は `35-architect-principle`、前提や復旧の可能性に自信がない決定は `35-architect-doubt-driven-development` を使う。
+設計思想は `35-architect-principle`、前提や復旧の可能性に自信がない決定は `35-architect-plan-review` を使う。

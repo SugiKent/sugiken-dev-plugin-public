@@ -194,7 +194,7 @@ The pstack-derived material is in:
   and `pstack/skills/arena/SKILL.md`; `references/grounding.md` from
   `pstack/skills/how/SKILL.md`, `pstack/skills/why/SKILL.md`, and the
   Investigation playbook)
-- `plugins/architect/skills/35-architect-interrogate/` (from
+* `plugins/architect/skills/35-architect-code-review/` (from
   `pstack/skills/interrogate/` and
   `pstack/skills/poteto-mode/references/bugbot-triage.md`), including the
   "根本原因か症状か" and "検証" axes in `references/rubric.md` (from
@@ -213,8 +213,8 @@ The pstack-derived material is in:
 - `plugins/basic/skills/01-retro/references/` and the "三つの観点で振り返る",
   "統合の基準", and "強制の階段" sections of `plugins/basic/skills/01-retro/SKILL.md`
   (from `pstack/skills/reflect/` and `pstack/skills/correct/SKILL.md`)
-- The "安全の要になる事実" and "確かさの段階" parts of
-  `plugins/architect/skills/35-architect-doubt-driven-development/SKILL.md`
+* The "安全の要になる事実" and "確かさの段階" parts of
+  `plugins/architect/skills/35-architect-plan-review/SKILL.md`
   (from `pstack/skills/blast-radius/SKILL.md`)
 - `plugins/openspec/skills/openspec-apply-change/references/comment-cleanup.md`
   (from `pstack/agents/comment-sicko.md`),
@@ -249,7 +249,8 @@ Changes from upstream:
 These files are not presented as an official pstack distribution, and this
 repository is not affiliated with or endorsed by the pstack author or Cursor.
 Copies of the license are in `35-architect-sketch/LICENSE`,
-`35-architect-interrogate/LICENSE`, `35-architect-principle/references/principles/LICENSE`,
+`35-architect-code-review/LICENSE`, `35-architect-plan-review/LICENSE`,
+`35-architect-principle/references/principles/LICENSE`,
 `plugins/openspec/NOTICE.md`, and `plugins/basic/NOTICE.md`.
 
 Upstream source and license:

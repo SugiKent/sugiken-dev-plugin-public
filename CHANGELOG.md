@@ -10,6 +10,8 @@
 
 ### 使い方が変わる変更
 
+* **architect**, **extreme**, **openspec 0.15.1**: 設計・計画の前提を確かめる手順を `architect:35-architect-plan-review` に、実装差分の単独・複数モデルレビューを `architect:35-architect-code-review` にまとめた。設定や自作スキルの `architect:35-architect-doubt-driven-development` は `architect:35-architect-plan-review` に直す。`architect:35-architect-interrogate` は、計画を読む呼び出しを `architect:35-architect-plan-review` に、差分を読む呼び出しを `architect:35-architect-code-review` に直す。単独レビューは引き続き「単独レビュー」を指定する。`/extreme:develop` では未決の判断を一問ずつ詰め、変更に応じたレビューを行い、修正後の差分を再レビューする。
+
 * **openspec 0.15.0**: `orchestration` から一括実装と完了分のアーカイブ、`mvp-workflow` から MVP のタスク一覧を change にするスキルを移した。利用者は `openspec@sugiken-dev-public` を有効にし、設定や自作スキルの呼び出しを次の名前に直す。
   * `openspec:110-implement-all-openspec-changes`
   * `openspec:orca-113-archive-completed-changes`

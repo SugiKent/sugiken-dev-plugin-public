@@ -103,4 +103,4 @@ DRY の対象は、コードの見た目ではなく知識（意図・ルール�
 
 * 関数の境界をまたぐ設計で案を並べて比べるなら `35-architect-sketch` を使う。浅いモジュールや情報の漏れなどの赤旗は、その `references/design-red-flags.md` にある。
 * データモデルはコードより長く残るので、`35-architect-db-design` に従い、より慎重に決める。
-* 自明でない結論は `35-architect-doubt-driven-development` で反証する。
+* 自明でない結論は `35-architect-plan-review` で反証する。
