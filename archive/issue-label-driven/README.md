@@ -2,7 +2,7 @@
 
 GitHub Issue のラベル `To Do` → `In Progress` → `Done` だけで開発を進める構成。人が issue に `To Do` を
 付けると Claude Code の Routine が起動して実装し、`Closes #n` の PR を作る。merge で issue が閉じ、`Done` が付く。
-**issue 1 件 = 実装 PR 1 本。** OpenSpec の propose / apply / archive は挟まない。
+**issue 1 件 = 実装 PR 1 本。**
 
 導入には、Routine の作成・更新を共通化する `routines` plugin も必要。
 
@@ -67,7 +67,7 @@ claude plugin install routines@sugiken-dev-public
 
 ## スコープ外
 
-- OpenSpec。仕様を書いてから実装したいなら、`openspec` plugin の propose → apply を使う
-- PR の AI 評価（`assess-pr-risk`）。プロジェクト側で任意に作る
-- 循環依存の検出。互いに `depends on` する issue は人が解く
-- 複数リポジトリの横断、同時実行数の上限
+* 仕様の提案と承認を実装前に別工程で行う運用
+* PR の AI 評価（`assess-pr-risk`）。プロジェクト側で任意に作る
+* 循環依存の検出。互いに `depends on` する issue は人が解く
+* 複数リポジトリの横断、同時実行数の上限

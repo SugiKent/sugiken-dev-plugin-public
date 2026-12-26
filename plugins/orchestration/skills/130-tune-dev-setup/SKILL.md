@@ -34,7 +34,7 @@ disable-model-invocation: true
 * CLAUDE.md をすべて削除（サブディレクトリ内も含む）
 * ルール（`.claude/rules/` 等）を削除
 * スキル（`.claude/skills/` とプラグインのスキル）を削除
-* SDD（OpenSpec 等）に則る / 則らない
+* 仕様駆動開発を使う / 使わない
 * SDD に則らないが、再帰的なレビューやアーキテクト系のスキル（例: `architect` プラグインのレビュー・設計スキル）は使う
 
 あわせて次を決める。

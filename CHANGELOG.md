@@ -10,6 +10,11 @@
 
 ### 使い方が変わる変更
 
+* **openspec 0.15.0**: `orchestration` から一括実装と完了分のアーカイブ、`mvp-workflow` から MVP のタスク一覧を change にするスキルを移した。利用者は `openspec@sugiken-dev-public` を有効にし、設定や自作スキルの呼び出しを次の名前に直す。
+  * `openspec:110-implement-all-openspec-changes`
+  * `openspec:orca-113-archive-completed-changes`
+  * `openspec:100-write-openspec-for-mvp-tasks`
+
 * **architect**, **dev-utils**, **extreme**, **orchestration**: `35-architect-code-review` を `35-architect-interrogate` に統合した。旧スキルを呼んでいる設定や自作スキルは `architect:35-architect-interrogate` の「単独レビュー」を使うように直す。複数モデルでレビューする手順も引き続き同じスキルから使える。
 * **extreme**: プラグイン名を `exteme` から `extreme` に修正した。スキルは `/extreme:develop` で呼び出す。`exteme@sugiken-dev-public` を有効にしている設定は `extreme@sugiken-dev-public` に直す。
 

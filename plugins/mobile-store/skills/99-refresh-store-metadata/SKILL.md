@@ -1,6 +1,6 @@
 ---
 name: 99-refresh-store-metadata
-description: "個人開発の Expo + React Native モバイルアプリで、App Store / Google Play のストア文言（name / subtitle / keywords / promotional_text / description / short_description / full_description）を、実装の現状に合わせて最新化するスキル。`openspec/specs/` の capability 一覧・実際の画面実装・PROJECT.md を突き合わせて『実装済みなのにストアで訴求されていない機能』と『ストアに書いてあるが実装に存在しない記述（虚偽表示リスク）』のドリフトを検出し、字数上限・ASO・iOS/Android 整合を守って書き換える。「ストアの説明文を最新化」「metadata を最新化」「ストア文言が実装と合ってない」「description を実装に合わせて」「新機能をストアに反映」「キーワードを見直したい」「ASO を見直したい」「訴求漏れがないか確認」等の発話・タスク要求時に使用。書き換えとローカル検証までが責務で、App Store Connect / Play Console への push は行わない。release_notes / changelogs も扱わない（push 側の責務）。"
+description: "個人開発の Expo + React Native モバイルアプリで、App Store / Google Play のストア文言（name / subtitle / keywords / promotional_text / description / short_description / full_description）を、実装の現状に合わせて最新化するスキル。仕様にある機能一覧・実際の画面実装・PROJECT.md を突き合わせて『実装済みなのにストアで訴求されていない機能』と『ストアに書いてあるが実装に存在しない記述（虚偽表示リスク）』のドリフトを検出し、字数上限・ASO・iOS/Android 整合を守って書き換える。「ストアの説明文を最新化」「metadata を最新化」「ストア文言が実装と合ってない」「description を実装に合わせて」「新機能をストアに反映」「キーワードを見直したい」「ASO を見直したい」「訴求漏れがないか確認」等の発話・タスク要求時に使用。書き換えとローカル検証までが責務で、App Store Connect / Play Console への push は行わない。release_notes / changelogs も扱わない（push 側の責務）。"
 allowed-tools: Read, Write, Edit, Bash, Grep, Glob, AskUserQuestion
 disable-model-invocation: true
 ---
@@ -31,7 +31,7 @@ disable-model-invocation: true
 
 **推測で書かない。** 文言が対象とするリリース・利用者を定め、以下から機能候補と公開の証拠を集める。
 
-* `openspec/specs/` と `openspec/changes/` — 仕様・作業状態の証拠。archive の有無だけでは実装・出荷を判定しない
+* 仕様と変更の一覧から、機能と作業状態を確認する。実装・出荷はコードと公開記録で確かめる。
 - `apps/mobile/src` の実際の画面 / 主要コンポーネント — specs に無い後付け機能を拾う
 * `PROJECT.md` — ビジネス仕様側の未実装記述
 * 対象リリースのタグ・コミット・配布記録と機能フラグ — 対象利用者が実際に使えることの証拠。現行ブランチにあるだけの機能は公開済みとしない
@@ -138,7 +138,7 @@ git diff -- apps/mobile/fastlane/metadata
 出荷から時間が経った `【NEW】` は「更新されていないアプリ」の signal になる。Step 2 の棚卸しで機械的に剥がす。
 
 ### 4. 実装を確認せずに「たぶんある」で書く
-虚偽表示は審査リジェクト事由。`openspec/specs/` に無く、コードにも見当たらない機能は書かない。判断がつかなければ user に確認する。
+虚偽表示は審査リジェクト事由。仕様に無く、コードにも見当たらない機能は書かない。判断がつかなければ user に確認する。
 
 ### 5. archive を出荷の証拠にする
 archive 済みでも未配布・フラグ無効の機能はある。未 archive でも配布済みの場合はある。Step 1 の対象リリースと公開証拠で判定し、未確認の機能を文言へ先出ししない。

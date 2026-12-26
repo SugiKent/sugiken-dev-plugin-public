@@ -1,5 +1,5 @@
 {
   "name": "issue-driven-sdd",
-  "description": "GitHub Issue のラベル 1 本で開発の段階を表し、Claude Code Routines が段階ごとに起動して OpenSpec の propose → apply → archive を回す構成一式",
+  "description": "GitHub Issue のラベル 1 本で開発の段階を表し、Claude Code Routines が段階ごとに起動して 仕様の提案・実装・アーカイブを進める構成一式",
   "author": { "name": "SugiKent" }
 }

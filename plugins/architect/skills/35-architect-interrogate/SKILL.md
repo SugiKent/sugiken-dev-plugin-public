@@ -1,6 +1,6 @@
 ---
 name: 35-architect-interrogate
-description: "単独の品質レビューと複数モデルの敵対的レビューを行い、根拠のある指摘を返す。レビュー対象は編集しない。「コードレビューして」「設計レビューして」「リファクタリング案を評価して」や、呼び出し元が単独レビューを指定したときは、1 人でコード・差分・設計案の品質を評価する。openspec-apply-change の横断レビュー、設計に異論がある変更の出荷前、「interrogate」「敵対的レビュー」「multi-model review」「複数モデルでレビュー」「この差分を叩いて」「盲点を探して」「stress test this code」では複数モデルの指摘を Act on / Consider / Noted / Dismissed に仕分ける。110-implement-all-openspec-changes では品質の専門レビュアーを 1 人置き、レビュー統括が各専門レビュアーの指摘を仕分ける。"
+description: "単独の品質レビューと複数モデルの敵対的レビューを行い、根拠のある指摘を返す。レビュー対象は編集しない。「コードレビューして」「設計レビューして」「リファクタリング案を評価して」や、呼び出し元が単独レビューを指定したときは、1 人でコード・差分・設計案の品質を評価する。設計に異論がある変更の出荷前、「interrogate」「敵対的レビュー」「multi-model review」「複数モデルでレビュー」「この差分を叩いて」「盲点を探して」「stress test this code」では複数モデルの指摘を Act on / Consider / Noted / Dismissed に仕分ける。"
 license: MIT
 metadata:
   source: https://github.com/cursor/plugins/tree/main/pstack/skills/interrogate

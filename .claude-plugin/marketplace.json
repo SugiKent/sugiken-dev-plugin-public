@@ -6,13 +6,13 @@
     {
       "name": "mvp-workflow",
       "source": "./plugins/mvp-workflow",
-      "description": "個人開発 MVP の構想〜OpenSpec 化までのワークフロー (skill はフェーズ番号順)",
+      "description": "個人開発 MVP の構想から仕様確定・実装順序の整理までのワークフロー",
       "category": "workflow"
     },
     {
       "name": "openspec",
       "source": "./plugins/openspec",
-      "description": "OpenSpec の change ワークフローと、全 change の横断整合性レビューを行う日本語化スキル集",
+      "description": "OpenSpec の提案・横断レビュー・実装・アーカイブを支えるスキル集。MVP のタスク一覧からの change 作成、一括実装、完了分の一括アーカイブにも対応",
       "category": "workflow"
     },
     {
@@ -24,7 +24,7 @@
     {
       "name": "orchestration",
       "source": "./plugins/orchestration",
-      "description": "openspec/changes 全実装のオーケストレーション / 完了済み change の archive / リポジトリ品質点検",
+      "description": "フロントエンド・バックエンドの実装、リポジトリの品質点検、開発構成の比較",
       "category": "workflow"
     },
     {
@@ -42,7 +42,7 @@
     {
       "name": "e2e",
       "source": "./plugins/e2e",
-      "description": "網羅的 E2E の 4 フェーズ分解 (環境セットアップ / propose 段階のケース列挙 / 実装 / 実行と結果報告)。Web=Playwright, モバイル=Maestro",
+      "description": "網羅的 E2E の 4 フェーズ分解 (環境セットアップ / 仕様からのケース列挙 / 実装 / 実行と結果報告)。Web=Playwright, モバイル=Maestro",
       "category": "quality"
     },
     {

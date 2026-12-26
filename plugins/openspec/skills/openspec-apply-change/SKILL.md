@@ -23,7 +23,7 @@ OpenSpec の change の tasks を実装する。tasks には達成したい目�
 | 手順 10 の横断レビュー | `architect:35-architect-interrogate`。UI を含む change では `design:stop-describing-ui` を追加の観点に入れる |
 | 手順 11 のコメント掃除 | `references/comment-cleanup.md` |
 | 手順 12 の振り返り | `basic:01-retro` |
-| コミット | `basic:20-commit-meaningful-diffs`（作業ツリーを他のセッションと共有しているときは、その「同じチェックアウトを他のセッションと使うとき」） |
+| コミット | `basic:20-commit-meaningful-diffs`。メッセージに change ID を含める（作業ツリーを他のセッションと共有しているときは、その「同じチェックアウトを他のセッションと使うとき」） |
 | 完了報告・一時停止の報告 | `references/report-writing.md` |
 | 呼び出し元が判断の記録を求めた無人実行 | `references/decision-trail.md` |
 
@@ -102,10 +102,10 @@ UI の配置・構成・部品・見た目と、固定されていない文言�
 7. **目的を達成するまで実装する**
 
    始める前に:
-   * 関係するコードを読み、データの形とそれをまとめる構造（`architect:35-architect-principle` の Model the Domain）を決める。関数の境界をまたぐ新しい構造が要るなら、`architect:35-architect-sketch` で形の違う案を比べてから書く。既存のパターンに沿う変更や小さな変更では省く。
+   * 関係するコードを読み、データの形とそれをまとめる構造（`architect:35-architect-principle` の Model the Domain）を決める。関数の境界をまたぐ新しい構造が要るなら、`architect:35-architect-sketch` の Phase A・B で形の違う案を比べ、確認点は設けずに Phase D・E に進む。スケッチは作業用に使い、change フォルダには残さない。公開する形や保存するデータの意味を変える必要が出たら、型から分かった根拠を添えて「apply が決めること・止まること」に従う。既存のパターンに沿う変更や小さな変更ではスケッチを省く。
    * 仕事を、それぞれ確かめて終われる単位に分け、順番を決める（Sequence Work into Verifiable Units）。分け方は自分のタスクリストに持ち、tasks ファイルには書き足さない。1 つの単位が複数の目的にまたがってもよい。
-   * 型のある言語で業務ルールを扱うなら、`architect:35-architect-type-system` に従う。「実装前後の確認」は最初の編集前に始める。
-   * 触る面の実装スキル（冒頭の表）を、最初の編集か委任の前に Skill ツールで読み込む（使えなければ SKILL.md を Read で読む）。委任するときは `references/task-feature.md` の「サブエージェントに任せるとき」に従う。
+   * 型のある言語で業務ルールを扱うなら、`architect:35-architect-type-system` に従う。内部の型は apply が決める。「実装前後の確認」は最初の編集前に始める。
+   * 触る面の実装スキル（冒頭の表）を、最初の編集か委任の前に Skill ツールで読み込む（使えなければ SKILL.md を Read で読む）。委任するときは `references/task-feature.md` の「サブエージェントに任せるとき」に従う。フロントエンド担当には change からリンクされたデザインブリーフ、`openspec:openspec-propose` の「UI・UX の扱い」、このスキルの「UI の最終決定」を渡す。バックエンド担当から返った未接続・未検証の境界は「9. 実物で確かめる」で確認する。
 
    実装しながら:
    * 目的に要る最小の変更にする。UI だけは「UI の最終決定」に従い周辺まで見る。

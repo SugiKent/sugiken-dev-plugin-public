@@ -39,13 +39,13 @@ model: sonnet
 
 ## Step 3: 完了確認とハンドオフ
 
-- Web: `npx playwright test` が「0 tests」でも正常終了することを確認（ハーネスが起動する）。
-- モバイル: `maestro --version` とシミュレータ/エミュレータ起動を確認。
-- 完了したら次フェーズを案内する:
-  - OpenSpec の propose 段階にいるなら [[20-enumerate-e2e-cases]] でケースを列挙。
-  - 既にケースがあるなら [[30-implement-e2e]] で実装。
+* Web: `npx playwright test` が「0 tests」でも正常終了することを確認（ハーネスが起動する）。
+* モバイル: `maestro --version` とシミュレータ/エミュレータ起動を確認。
+* 完了したら、ケースの準備状況に合わせて次の作業を案内する。
+  * 仕様を検討している段階なら [[20-enumerate-e2e-cases]] でケースを列挙。
+  * 既にケースがあるなら [[30-implement-e2e]] で実装。
 
 ## やらないこと（このスキルの範囲外）
 
-- ケースの列挙（→ [[20-enumerate-e2e-cases]]）／テスト実装（→ [[30-implement-e2e]]）／実行（→ [[40-run-and-report-e2e]]）はここでは行わない。
-- 本番 DB・本番認証情報に MCP を繋がない（context として外部に出るため）。
+* ケースの列挙（→ [[20-enumerate-e2e-cases]]）／テスト実装（→ [[30-implement-e2e]]）／実行（→ [[40-run-and-report-e2e]]）はここでは行わない。
+* 本番 DB・本番認証情報に MCP を繋がない（context として外部に出るため）。

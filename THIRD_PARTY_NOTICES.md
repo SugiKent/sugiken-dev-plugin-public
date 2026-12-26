@@ -223,7 +223,7 @@ The pstack-derived material is in:
   `plugins/openspec/skills/openspec-propose/SKILL.md` (from
   `pstack/skills/no-comments/SKILL.md` and the poteto-mode workflow)
 - The lead-judgment step of
-  `plugins/orchestration/skills/110-implement-all-openspec-changes/references/review-lead.md`
+  `plugins/openspec/skills/110-implement-all-openspec-changes/references/review-lead.md`
   (from `pstack/skills/interrogate/references/lead-judgment.md`)
 
 Upstream files were taken from commit

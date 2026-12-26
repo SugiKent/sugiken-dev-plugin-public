@@ -120,7 +120,6 @@ docs/         # アーキテクチャ・規約ドキュメント
 - **Biome**: format + lint。
 - **Vitest**: ユニットテスト（API / Service / ユーティリティ）。
 - **Playwright**: E2E テスト。
-- **OpenSpec**: 仕様駆動開発（任意・テンプレ同梱）。
 
 ---
 

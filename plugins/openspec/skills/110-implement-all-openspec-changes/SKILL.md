@@ -15,7 +15,7 @@ disable-model-invocation: true
 
 ## 参照する実装スキルと工程
 
-* フロントエンドは `orchestration:frontend-implementation`、バックエンドは `orchestration:backend-implementation` に従って実装する。担当者には `openspec:openspec-apply-change` の「apply が決めること・止まること」と「手順」の 7（実装と task の完了）も読ませる。担当者が止まったら、オーケストレーターが `openspec:openspec-propose` の「apply から戻ったとき」を回す。
+* フロントエンドは `orchestration:frontend-implementation`、バックエンドは `orchestration:backend-implementation` に従って実装する。担当者には `openspec:openspec-apply-change` の「apply が決めること・止まること」と「手順」の 7「目的を達成するまで実装する」も読ませる。画面を担当する場合は「UI の最終決定」、バックエンドで未接続・未検証の境界が残った場合は「9. 実物で確かめる」にも従う。担当者が止まったら、オーケストレーターが `openspec:openspec-propose` の「apply から戻ったとき」を回す。
 * 高リスクまたは横断的な変更の独立レビューは、`references/review-lead.md` を読ませたレビュー統括に任せる。
 * archive は `openspec:openspec-archive-change`、コミットは `basic:20-commit-meaningful-diffs` に従う。コミットは 1 change（または 1 Wave）を 1 つにまとめ、メッセージに change ID を含める。後から change 単位で追えるようにするため。
 
@@ -57,7 +57,7 @@ Phase 0 で全 change を把握した直後に、既存の E2E 基盤がある�
 
 E2E 基盤がある場合は、次の手順でケースを設計する。
 
-* `20-enumerate-e2e-cases` skill を invoke し、Phase 0 で確定した全対象 change のパス一覧を渡す。その proposal・spec・design・tasks と、既存 E2E の構成・規約を対象にする。レビュー担当とユーザーからの判断委任範囲も渡す。
+* `e2e:20-enumerate-e2e-cases` を呼び、Phase 0 で確定した全対象 change のパス一覧を渡す。各 change の proposal・spec・design から期待結果を取り、tasks で漏れを点検するように伝える。既存 E2E の構成・規約も渡す。レビュー担当とユーザーからの判断委任範囲も渡す。
 * このスキルでは標準の個別ケースではなく、集約ファイル **`docs/quality/e2e/all-changes-cases.md`** を出力先として明示する。既存ファイルがあれば内容を保持しつつ更新する。
 * 全 change を横断した E2E ケースを洗い出す。正常系だけでなく、権限境界・入力エラー・空状態・主要な change 間連携を含め、各ケースから根拠となる change を追跡できるようにする。
 * 書き込み先は原則 `docs/quality/e2e/all-changes-cases.md` に限定する。
@@ -77,7 +77,7 @@ E2E 基盤がない場合は、E2E 基盤そのものを暗黙に新設せず、
 
 ## change 単位では E2E を行わない
 
-各 change の担当者には、E2E テストの作成、`40-run-and-report-e2e` の invoke、E2E 成功の完了条件化を指示しない。change 単位では実装、必要な unit / integration test、task の確かめ方の実行（画面で確かめるものは、E2E のテストを書かず、ブラウザを操作して一度通す）、必要な場合だけのレビュー、archive、commit までを担当させる。
+各 change の担当者には、E2E テストの作成、`e2e:40-run-and-report-e2e` の invoke、E2E 成功の完了条件化を指示しない。change 単位では実装、必要な unit / integration test、task の確かめ方の実行（画面で確かめるものは、E2E のテストを書かず、ブラウザを操作して一度通す）、必要な場合だけのレビュー、archive、commit までを担当させる。
 
 archive 時には、**E2E を全 change 完了後へ集約する延期ポリシー**と、対象 change に必要なレビュー・タスクの完了条件を確認する。これにより、個別 change の E2E 未実行だけを理由に archive を止めず、最終ゴールとしての E2E オールグリーンは Phase 4 で担保する。
 
@@ -144,8 +144,8 @@ SubAgent の完了報告や「無関係な既存の失敗」「環境起因」�
 すべての change が archive・commit されたら、システム全体の結合レビューを行う。
 
 * Phase 1 で作った `docs/quality/e2e/all-changes-cases.md` と最終的な全 change の仕様に漏れやずれがないか確認する。
-* `30-implement-e2e` skill に従って E2E を実装する。個別ケースではなく **`docs/quality/e2e/all-changes-cases.md` を正とする**ことを起動プロンプトで明示し、未実装ケースのテストファイルを追加し、既存ケースも必要に応じて改善させる。`30-implement-e2e` はケースファイル指定を厳守する skill なので、台帳内の対象範囲（節・ケース ID 一覧）を具体的に渡し、P0/P1/P2 を含む全対象ケースを完了条件に指定する。
-* 全 E2E ケースのヘッドレス実行は **`40-run-and-report-e2e` skill を直接 invoke**する（実行と報告のみ）。同スキルの「共通の実行管理」に従う。起動プロンプトには対象ケース一覧と前提を渡す。`40-run-and-report-e2e` はフォアグラウンドで完走を見届ける skill であり、「実行中、完了したら報告する」で終わる中間報告は未完了として扱う。
+* `e2e:30-implement-e2e` skill に従って E2E を実装する。個別ケースではなく **`docs/quality/e2e/all-changes-cases.md` を正とする**ことを起動プロンプトで明示し、未実装ケースのテストファイルを追加し、既存ケースも必要に応じて改善させる。`e2e:30-implement-e2e` はケースファイル指定を厳守する skill なので、台帳内の対象範囲（節・ケース ID 一覧）を具体的に渡し、P0/P1/P2 を含む全対象ケースを完了条件に指定する。
+* 全 E2E ケースのヘッドレス実行は **`e2e:40-run-and-report-e2e` skill を直接 invoke**する（実行と報告のみ）。同スキルの「共通の実行管理」に従う。起動プロンプトには対象ケース一覧と前提を渡す。`e2e:40-run-and-report-e2e` はフォアグラウンドで完走を見届ける skill であり、「実行中、完了したら報告する」で終わる中間報告は未完了として扱う。
 * 失敗を「E2E テストの不備」「プロダクト実装の不備」「環境・データ準備の不備」に分類し、原因のある箇所を修正する。
 * 修正後は `docs/quality/e2e/all-changes-cases.md` を正として、未実装ケースがなく全ケースがグリーンになるまで、失敗した本番契約に必要な範囲でテストまたは実装を直し、全件を再実行する。
 * 結合レビューは、高リスク変更、複数 change の境界、または E2E が示した不整合がある場合に行う。レビュー修正でプロダクト実装または E2E に変更が入った場合は、影響するケースに加えて全 E2E を再確認する。

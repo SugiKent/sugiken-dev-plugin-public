@@ -1,7 +1,7 @@
 {
   "name": "openspec",
-  "description": "OpenSpec の change ワークフローと、全 change の横断整合性レビューを行う日本語化スキル集",
-  "version": "0.14.1",
+  "description": "OpenSpec の提案・横断レビュー・実装・アーカイブを支えるスキル集。MVP のタスク一覧からの change 作成、一括実装、完了分の一括アーカイブにも対応",
+  "version": "0.15.0",
   "author": {
     "name": "SugiKent"
   }

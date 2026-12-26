@@ -1,7 +1,7 @@
 # issue-driven-sdd
 
-GitHub Issue のラベルを状態として、Claude Code Routines が OpenSpec の propose → apply → archive を進める plugin。
-対象プロジェクトには `openspec` plugin も必要。setup は `routines` plugin の共通操作 skill を使う。
+GitHub Issue のラベルを状態として、Claude Code Routines が 仕様の提案・実装・アーカイブを進める plugin。
+対象プロジェクトには、各 Routine が呼ぶ仕様駆動開発のスキルも必要。setup は `routines` plugin の共通操作 skill を使う。
 
 ```bash
 claude plugin install routines@sugiken-dev-public

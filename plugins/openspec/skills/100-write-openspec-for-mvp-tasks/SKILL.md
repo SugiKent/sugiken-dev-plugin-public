@@ -1,6 +1,6 @@
 ---
 name: 100-write-openspec-for-mvp-tasks
-description: "`docs/mvp/implementation-tasks.md` に基づいて OpenSpec change を作成する"
+description: "`docs/mvp/implementation-tasks.md` に基づいて OpenSpec change を作る。「MVP のタスク一覧から change を作って」など、実装順序をまとめた MVP の仕様を提案に落とすときに使う。"
 disable-model-invocation: true
 ---
 
@@ -24,4 +24,4 @@ disable-model-invocation: true
 
 # 完了報告
 
-change ごとに ID、成果物のパス、検証結果、依存先、未決事項、承認状態を返す。後続の `110-implement-all-openspec-changes` が受け取れるようにし、作成済みと承認済みを混同しない。
+change ごとに ID、成果物のパス、検証結果、依存先、未決事項、承認状態を返す。後続の `openspec:110-implement-all-openspec-changes` が受け取れるようにし、作成済みと承認済みを混同しない。

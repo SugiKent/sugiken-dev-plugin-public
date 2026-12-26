@@ -1,6 +1,6 @@
 ---
 name: 35-architect-principle
-description: "設計の判断を、変更容易性を軸に設計原則（KISS / YAGNI / DRY / SOLID / 関心の分離 / 契約による設計 / フェイルファスト）で下すスキル。クラス・モジュール・レイヤーの設計、リファクタリング、抽象や共通化を入れるかの判断、設計レビュー、「過剰設計では」「疎結合にしたい」等の発話で使う。作業の原則（Prove It Works、Fix Root Causes、Model the Domain など 24 本）の名前が出たときと、openspec-propose / openspec-apply-change から原則を引くときにも使う。"
+description: "設計の判断を、変更容易性を軸に設計原則（KISS / YAGNI / DRY / SOLID / 関心の分離 / 契約による設計 / フェイルファスト）で下すスキル。クラス・モジュール・レイヤーの設計、リファクタリング、抽象や共通化を入れるかの判断、設計レビュー、「過剰設計では」「疎結合にしたい」等の発話で使う。作業の原則（Prove It Works、Fix Root Causes、Model the Domain など 24 本）の名前が出たときにも使う。"
 ---
 
 # 設計原則（Design Principles）
@@ -61,7 +61,7 @@ DRY の対象は、コードの見た目ではなく知識（意図・ルール�
 
 ## 作業の原則
 
-`openspec-propose` の設計と `openspec-apply-change` の各手順が、当てどころで名指しして読む。原則を当てるときは `references/principles/<名前>.md` を最後まで読む。名前は英語のまま持ち、軌道修正に使う（「Prove It Works を当てて、実物の出力を見せて」のように一言で直せる）。報告では、判断を形作った原則と、それで変わった選択を書く。
+原則を当てるときは `references/principles/<名前>.md` を最後まで読む。名前は英語のまま持ち、軌道修正に使う（「Prove It Works を当てて、実物の出力を見せて」のように一言で直せる）。報告では、判断を形作った原則と、それで変わった選択を書く。
 
 **中核**
 

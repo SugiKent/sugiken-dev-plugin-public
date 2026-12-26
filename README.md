@@ -3,7 +3,7 @@
 SugiKent の個人開発用 Claude Code plugin 集（公開版）。
 この repo を Claude Code の plugin marketplace として各マシン・各プロジェクトに配布する。
 
-個人開発（MVP 構想 → OpenSpec 化 → 実装オーケストレーション → E2E → リリース）を一貫して支える skill 群を、カテゴリごとの plugin にまとめている。
+個人開発（MVP 構想 → 仕様の確定 → 実装 → E2E → リリース）を一貫して支える skill 群を、カテゴリごとの plugin にまとめている。
 
 ## インストール
 
@@ -28,9 +28,9 @@ description による自動呼び出しは従来どおり機能する。
 
 | plugin | カテゴリ | 概要 |
 | --- | --- | --- |
-| `mvp-workflow` | workflow | 個人開発 MVP の構想〜OpenSpec 化までのワークフロー (skill はフェーズ番号順) |
+| `mvp-workflow` | workflow | 個人開発 MVP の構想から仕様確定・実装順序の整理までのワークフロー |
 | `openspec` | workflow | OpenSpec の change ワークフローと、全 change の横断整合性レビューを行う日本語化スキル集。propose は達成したい目的と確かめ方を決め、作り方は apply が決める。propose・apply が手順の中で grill-me・architect・retro の各 skill を呼び、試作で分岐を決め、実物で確かめ、多モデルでレビューする |
-| `orchestration` | workflow | openspec/changes 全実装のオーケストレーション / 完了済み change の archive (orca-113) / リポジトリ品質点検 (120) |
+| `orchestration` | workflow | フロントエンド・バックエンドの実装、リポジトリの品質点検、開発構成の比較 |
 | `extreme` | workflow | `/extreme:develop` で設計の対話から実装・検証までを同じセッションで進める。Claude Code では申し送り CSV の更新時に lint を実行し、作業の終了時に追記漏れを確認する |
 | `architect` | quality | 設計原則 (SOLID/KISS/YAGNI/DRY と作業の原則 24 本) / 設計スケッチ (構造の異なる案の競作と統合) / 単独の品質レビューと複数モデルの敵対的レビュー (interrogate) / 重大バグ検出 / DB 設計 / 疑い駆動開発 / セキュリティ / 依存監査 / テスト監査 |
 | `mobile-store` | workflow | モバイルアプリのストアメタデータ運用 (実装とストア文言のドリフト解消) |
@@ -51,12 +51,17 @@ description による自動呼び出しは従来どおり機能する。
 
 他の plugin の skill を呼ぶものがある。使うときは呼ばれる側も入れる。
 
-* `mvp-workflow` の `100-write-openspec-for-mvp-tasks` → `openspec` とその依存 plugin
-* `openspec` → `architect` / `basic` / `design` / `orchestration`
+* `openspec` → `architect` / `basic` / `design` / `orchestration`（既存の E2E 基盤で一括実装する場合は `e2e` も使う）
 * `extreme` → `architect` / `design`
-* `orchestration` → `openspec` / `e2e` / `architect` / `basic` / `design`
+* `orchestration` → `architect` / `basic` / `design`
 
 2026-12-05　retro などのスキルは `.claude/rules/` にファイルを新規作成せず、既存ファイルにも追記しない。既存ファイルは読んで従う。
+
+### OpenSpec の一括作業
+
+* [`openspec:100-write-openspec-for-mvp-tasks`](plugins/openspec/skills/100-write-openspec-for-mvp-tasks/SKILL.md) は、MVP の実装タスク一覧から change を作る。
+* [`openspec:110-implement-all-openspec-changes`](plugins/openspec/skills/110-implement-all-openspec-changes/SKILL.md) は、承認済み change の一括実装を統括する。
+* [`openspec:orca-113-archive-completed-changes`](plugins/openspec/skills/orca-113-archive-completed-changes/SKILL.md) は、完了済み change を検出してアーカイブする。
 
 ## 更新の反映
 
@@ -67,10 +72,10 @@ description による自動呼び出しは従来どおり機能する。
 
 ## 運用ルール
 
-- skill の数字接頭辞は MVP 開発のフェーズ順を表す (00 準備 → 01 構想 → … → 110 全実装)
-- skill を追加するときは、どの plugin (カテゴリ) に属するかを決めて `plugins/<name>/skills/` に置く
-- 使わなくなった plugin は `archive/` に移し、marketplace から外す（一覧は [archive/README.md](archive/README.md)）
-- plugin の変更は同じコミットで [CHANGELOG.md](CHANGELOG.md) にも書く
+* MVP 開発のスキルでは、数字の接頭辞が作業の順序を示す。
+* skill を追加するときは、どの plugin (カテゴリ) に属するかを決めて `plugins/<name>/skills/` に置く
+* 使わなくなった plugin は `archive/` に移し、marketplace から外す（一覧は [archive/README.md](archive/README.md)）
+* plugin の変更は同じコミットで [CHANGELOG.md](CHANGELOG.md) にも書く
 
 ### CHANGELOG
 
