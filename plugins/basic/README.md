@@ -1,6 +1,6 @@
 # basic plugin
 
-汎用スキルと PostToolUse フック、セッション開始時に `basic:yomiyasu` を読み込ませる SessionStart フック（`hooks/yomiyasu-session-start`）に加えて、長いセッションの直近の会話を Haiku で図にまとめ、右ペインに表示する Claude Code mod `session-digest` を同梱しています。
+汎用スキルと PostToolUse フック、セッション開始時に日本語の文章の決まりの要点を伝え、文書を書くときだけ `basic:yomiyasu` を読み込ませる SessionStart フック（`hooks/yomiyasu-session-start`）に加えて、長いセッションの直近の会話を Haiku で図にまとめ、右ペインに表示する Claude Code mod `session-digest` を同梱しています。
 
 ## インストールと確認
 
