@@ -5,28 +5,7 @@
 「5 時間の視聴」と「5 分の視聴」は、単位を落とすとどちらも 5 になる。
 視聴時間を分で比較する関数に、時間単位の整数を直接渡せるか調べる。
 
-Rust の例では、元の整数を別の名前で呼ぶだけの `type Hours = u32` では取り違えを止められない。
-次のように別々の型を作ると、換算を通る場所が分かる。
-
-```rust
-struct Hours(u32);
-struct Minutes(u64);
-
-impl From<Hours> for Minutes {
-    fn from(hours: Hours) -> Self {
-        Minutes(u64::from(hours.0) * 60)
-    }
-}
-
-fn enough(watched: Minutes) -> bool {
-    watched.0 >= 300
-}
-```
-
-`enough(Hours(5))` は引数の型が合わない。
-`enough(Minutes::from(Hours(5)))` は通る。
-換算時に桁があふれないように、ここでは乗算の前に整数の幅を広げている。
-型を分けても、60 を掛け忘れた実装は通る。換算のテストは別に必要になる。
+別名（Rust の `type Hours = u32`）では取り違えを止められない。`struct Hours(u32)` と `struct Minutes(u64)` のように別々の型を作り、換算を `From` などの 1 か所に通す。型を分けても 60 を掛け忘れた実装や桁あふれは通るので、換算のテストは別に要る。
 
 ## ID の使い道を分ける
 
@@ -42,7 +21,7 @@ fn enough(watched: Minutes) -> bool {
 
 ## 真偽値を返してよい場所
 
-上の `enough` が表示の出し分けにだけ使われるなら、判定はその場で完結する。
+判定が表示の出し分けにだけ使われるなら、その場で完結する。
 修了証の発行まで複数の処理を通る場合、真偽値だけを渡すと、誰を調べたかが失われる。
 
 Rust で受講者と判定結果を結び付ける例を示す。
@@ -75,7 +54,6 @@ pub fn issue(person: &Graduate) -> Certificate {
 ```
 
 この例で失敗は視聴時間の不足だけなので、値がないことを呼び出し側で扱う。
-`Graduate::qualify(&person).map(|g| issue(&g))` なら修了者がいる場合だけ発行できる。
 発行に必要な ID だけを取り出して保持すれば、元の受講者の可変な情報に依存せずに済む。
 
 ## 生成の抜け道を調べる

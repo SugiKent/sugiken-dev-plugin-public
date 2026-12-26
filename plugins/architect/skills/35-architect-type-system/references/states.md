@@ -23,7 +23,6 @@ Python の例では、申請の共通項目を省き、状態で変わる項目�
 ```python
 from dataclasses import dataclass
 from datetime import datetime
-from typing import assert_never
 
 @dataclass(frozen=True)
 class Draft: ...
@@ -55,25 +54,9 @@ def approve(app: Submitted, by: UserId) -> Approved:
 
 ## 分岐の漏れを見つける
 
-```python
-def describe(app: Application) -> str:
-    match app:
-        case Draft():
-            return "下書き"
-        case Submitted(submitted_at=at):
-            return f"提出日 {at}"
-        case Approved(approved_by=by):
-            return f"承認者 {by}"
-        case _:
-            assert_never(app)
-```
-
-状態を定義する仕組みと、使う側で状態を絞り込む仕組みを区別する。
-上の例で承認者を読めるのは、承認済みと判明した枝だけになる。
-
 「却下済み」を追加すると仮定して、表示、保存、次の操作の選択を調べる。
 残りを一律に「承認済み」とする分岐があると、却下済みも承認済みと表示される。
-網羅性検査を使えるなら全状態を列挙し、残りの値が存在しないことを型検査器に確認させる。
+網羅性検査を使えるなら全状態を列挙し、残りの値が存在しないことを型検査器に確認させる（Python なら `case _: assert_never(app)`）。
 検査がない場合は状態の一覧と各処理の対応をテストする。
 
 ## 読み込み中と失敗も状態として扱う

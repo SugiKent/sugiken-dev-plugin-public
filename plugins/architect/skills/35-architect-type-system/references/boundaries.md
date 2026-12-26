@@ -18,24 +18,7 @@ DB 接続の失敗を未登録として扱うと、再試行が必要な場面�
 未修了と壊れた行を同じ失敗にまとめると、修正の必要なデータが見えなくなる。
 失敗の種類は呼び出し側が次に取る行動から決める。
 
-たとえば Rust なら、次のように成功時と失敗時に必要な情報を分けられる。
-
-```rust
-enum LoadError {
-    Unavailable,
-    NotFound,
-    InvalidRow,
-}
-
-fn load(id: UserId) -> Result<Learner, LoadError> {
-    let row = find(id)
-        .map_err(|_| LoadError::Unavailable)?
-        .ok_or(LoadError::NotFound)?;
-    parse_learner(row)
-}
-```
-
-ここでは `find` が検索失敗、行なし、行ありを区別して返すと仮定した。
+たとえば読み込みのエラーを、検索の失敗（再試行する）、行なし（登録を促す）、壊れた行（データを直す）に分ける。
 この段階で作れるのは受講者まで。修了判定は受講者を得た後で行う。
 
 ## 強制が必要に見える箇所を直す
