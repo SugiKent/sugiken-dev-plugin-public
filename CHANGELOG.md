@@ -15,6 +15,10 @@
 * **architect**: 11 個のスキルの文書を、判断の基準と理由を中心に書き直し、全体の分量を約 6 割にした。文脈に載り続ける量を減らすため。レビューの手順、しきい値、出力の形、ほかのスキルとの分担は変えていない。ただし `35-architect-principle` で 2 回目と 3 回目に食い違っていた抽象化の時機は、3 回目にそろえた。一般的なコード例と、本文と重なる一覧は消した。`35-architect-principle` の `references/principles-catalog.md`、`35-architect-security` の `references/security-checklist.md`、`35-architect-db-design` の `references/db-design-checklist.md` はなくなり、要点を各 `SKILL.md` に移した。これらのファイルを直接読んでいる設定や自作のスキルは、`SKILL.md` を読むように直す。
 * **openspec 0.14.0**: `openspec-apply-change` に、小さい change の軽い手順を足した。差分が 200 行以下で、DB・認証・外部への送信・公開 API などに触れない change は、レビュアーを 1 つにし、コメント掃除と振り返りを省く。重大な指摘が出たら通常の手順に戻る。
 
+### 追加
+
+* **exteme**: `/exteme:develop` を追加した。設計の対話から実装・検証までを同じセッションで進められる。設計の意図はコミットメッセージに、実施時期の決まった申し送りは CSV に残す。
+
 ## 2026-12-25
 
 ### 変更
